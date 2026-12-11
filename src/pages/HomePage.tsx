@@ -1,0 +1,372 @@
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ChevronDown, Download, ExternalLink, Sparkles } from "lucide-react";
+import { SITE_CONFIG } from "../config/siteConfig";
+import { useNudaTheme } from "../context/ThemeContext";
+import { CampusPainPointSection } from "../components/CampusPainPointSection";
+import { FeatureMatrixSection } from "../components/FeatureMatrixSection";
+import { FeatureStorySection } from "../components/FeatureStorySection";
+import { HeroGallery } from "../components/HeroGallery";
+import { HighlightStrip } from "../components/HighlightStrip";
+import { ImageLightbox, type LightboxImageItem } from "../components/ImageLightbox";
+import { LiquidGlassSurface } from "../components/LiquidGlassSurface";
+import { TextBlurReveal } from "../components/TextBlurReveal";
+import { WeChatDownloadModal } from "../components/WeChatDownloadModal";
+
+const FAQ_ITEMS = [
+  {
+    q: "账号密码与课表数据是否安全？会上传到云端吗？",
+    a: "不会。Nuda 简课表采用纯本地离线优先架构，无任何开发者云端服务器。课表、作息与提醒均保存在本机；校园教务系统、第二课堂与 4G 宿舍水控会话凭据均经 Android Keystore 硬件级密钥加密存储，仅在你主动操作时直连对应服务端。",
+  },
+  {
+    q: "为什么在微信或 QQ 里直接点击下载没有反应？",
+    a: "微信和 QQ 的内置浏览器默认拦截 .apk 安装包直链。点击下载时网站会自动弹出引导提示，只需点击右上角「···」选择「在默认浏览器中打开」，即可满速下载安装。",
+  },
+  {
+    q: "如何确保课前提醒与实况通知准时送达？",
+    a: "在「我的 → 课前提醒」开启提醒后，按引导授予通知与精确闹钟权限即可。应用采用单锚点精准唤醒调度，无常驻后台耗电，并原生适配 Android 16 实况进度与 HyperOS 超级岛焦点通知。",
+  },
+  {
+    q: "支持哪些手机与系统版本？",
+    a: "支持 Android 8.0 及以上绝大多数机型，安装包仅约 5.6 MB。原生支持浅色 / 深色模式自动切换、5 套主题配色，以及 120Hz 高刷阻尼弹簧动效。",
+  },
+];
+
+export const HomePage: React.FC = () => {
+  const { isDark, palette } = useNudaTheme();
+  const [openFaq, setOpenFaq] = useState(0);
+  const [wxModalOpen, setWxModalOpen] = useState(false);
+  const [lightboxItem, setLightboxItem] = useState<LightboxImageItem | null>(null);
+  const [toastMsg, setToastMsg] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("preview_wx") === "1") {
+      setWxModalOpen(true);
+    }
+  }, []);
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    window.setTimeout(() => {
+      setToastMsg((prev) => (prev === msg ? "" : prev));
+    }, 2600);
+  };
+
+  const handleDownloadClick = () => {
+    const params = new URLSearchParams(window.location.search);
+    const isPreviewWx = params.get("preview_wx") === "1";
+    const isInApp = /MicroMessenger|QQ\//i.test(navigator.userAgent);
+    const url = SITE_CONFIG.apkDownloadUrl.trim();
+
+    if (isPreviewWx) {
+      setWxModalOpen(true);
+      return;
+    }
+    if (!url) {
+      showToast("安装包链接配置中，请稍后再试");
+      return;
+    }
+    if (isInApp) {
+      setWxModalOpen(true);
+      return;
+    }
+    window.location.href = url;
+  };
+
+  const handleCopyDownloadLink = () => {
+    const targetUrl = SITE_CONFIG.apkDownloadUrl.trim() || window.location.href;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(targetUrl).catch(() => {});
+    }
+    showToast("已复制链接，请粘贴到系统浏览器打开");
+    setWxModalOpen(false);
+  };
+
+  const scrollToFeatures = () => {
+    const el = document.getElementById("features");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const textPrimary = isDark ? "text-zinc-50" : "text-zinc-900";
+  const textSecondary = isDark ? "text-zinc-400" : "text-zinc-600";
+
+  return (
+    <>
+      {/* 顶部液态玻璃 Toast */}
+      <AnimatePresence>
+        {toastMsg && (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: -24, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -16, scale: 0.94 }}
+            className="fixed left-1/2 top-20 z-50 -translate-x-1/2"
+          >
+            <LiquidGlassSurface isDark={isDark} className="px-4 py-2">
+              <span className={`text-xs font-medium ${textPrimary}`}>{toastMsg}</span>
+            </LiquidGlassSurface>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="mx-auto max-w-5xl px-5 pb-12 pt-10 sm:pt-16">
+        {/* ================================================================
+            1. 首屏 Hero：高转化副文案 + 三图景深画廊 + 8 枚亮点速览带
+           ================================================================ */}
+        <section className="flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 320, damping: 26 }}
+            className="mb-5 flex flex-col items-center gap-3.5"
+          >
+            <img
+              src="./app-icon.png"
+              alt={`${SITE_CONFIG.appName}图标`}
+              width={64}
+              height={64}
+              className="h-16 w-16 rounded-[18px] object-cover shadow-lg"
+              style={{
+                border: isDark
+                  ? "1px solid rgba(255,255,255,0.16)"
+                  : "1px solid rgba(255,255,255,0.85)",
+              }}
+            />
+
+            <div
+              className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tnum"
+              style={{
+                background: palette.primarySoft,
+                color: palette.primary,
+                border: `1px solid ${palette.primary}25`,
+              }}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>
+                Android · {SITE_CONFIG.versionLabel} · {SITE_CONFIG.apkSize}
+              </span>
+            </div>
+          </motion.div>
+
+          <TextBlurReveal
+            lines={["轻量专注的", "本地校园课表"]}
+            className={`text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[60px] lg:leading-[1.1] ${textPrimary}`}
+          />
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.24 }}
+            className={`mx-auto mt-5 max-w-xl text-balance text-sm leading-relaxed sm:text-base ${textSecondary}`}
+          >
+            课表、实况提醒、宿舍水控、第二课堂与空教室——一个{" "}
+            <span className={`font-semibold ${textPrimary}`}>{SITE_CONFIG.apkSize}</span>{" "}
+            的纯净本地应用全部搞定，零开屏广告、零云端上传。
+          </motion.p>
+
+          {/* 主 CTA + 次操作按钮 */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.34 }}
+            className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+          >
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={handleDownloadClick}
+              className="btn-glow-breathe group flex w-full items-center justify-center gap-2.5 rounded-2xl px-7 py-3.5 text-sm font-bold transition-all sm:w-auto"
+              style={{
+                background: palette.primary,
+                color: palette.primaryText,
+              }}
+            >
+              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+              <span>下载 Android 安装包</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={scrollToFeatures}
+              className={`flex w-full items-center justify-center gap-1.5 rounded-2xl px-5 py-3.5 text-sm font-semibold transition-colors sm:w-auto ${textPrimary}`}
+              style={{
+                background: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.78)",
+                border: isDark ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(15,23,42,0.08)",
+              }}
+            >
+              <span>浏览界面</span>
+            </motion.button>
+
+            <motion.a
+              whileTap={{ scale: 0.97 }}
+              href="./changelog.html"
+              className={`flex w-full items-center justify-center rounded-2xl px-4 py-3.5 text-sm font-medium opacity-80 transition-opacity hover:opacity-100 sm:w-auto ${textSecondary}`}
+            >
+              更新日志
+            </motion.a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.46 }}
+            className={`mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs tnum ${textSecondary}`}
+          >
+            <span>{SITE_CONFIG.minAndroid}</span>
+            <span>•</span>
+            <span>纯本地离线存储</span>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={() => setWxModalOpen(true)}
+              className="inline-flex items-center gap-1 underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100"
+            >
+              <ExternalLink className="h-3 w-3" />
+              微信 / QQ 下载指引
+            </button>
+          </motion.div>
+
+          {/* 三图景深悬浮陈列（真实截图，非假手机壳） */}
+          <HeroGallery
+            isDark={isDark}
+            palette={palette}
+            onOpenLightbox={setLightboxItem}
+          />
+
+          {/* 8 枚硬核亮点速览带 */}
+          <HighlightStrip isDark={isDark} palette={palette} />
+        </section>
+
+        {/* ================================================================
+            2. 校园日常 · 告别繁琐（4 张痛点对比卡）
+           ================================================================ */}
+        <CampusPainPointSection isDark={isDark} palette={palette} />
+
+        {/* ================================================================
+            3. 5 组交替大画幅真机图文分镜
+           ================================================================ */}
+        <FeatureStorySection
+          isDark={isDark}
+          palette={palette}
+          onOpenLightbox={setLightboxItem}
+        />
+
+        {/* ================================================================
+            4. 全功能亮点矩阵（4 分类 × 4 卡 = 16 项真实功能）
+           ================================================================ */}
+        <FeatureMatrixSection isDark={isDark} palette={palette} />
+
+        {/* ================================================================
+            5. 常见问题 FAQ 手风琴
+           ================================================================ */}
+        <section id="faq" className="mx-auto mt-24 max-w-2xl sm:mt-32">
+          <div className="mb-8 text-center">
+            <h2 className={`text-2xl font-extrabold tracking-tight sm:text-3xl ${textPrimary}`}>
+              常见问题
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="overflow-hidden rounded-2xl transition-colors"
+                  style={{
+                    background: isDark ? "rgba(24, 24, 30, 0.65)" : "rgba(255, 255, 255, 0.72)",
+                    border: isDark
+                      ? "1px solid rgba(255,255,255,0.08)"
+                      : "1px solid rgba(255,255,255,0.85)",
+                    backdropFilter: "blur(16px)",
+                  }}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  >
+                    <span className={`text-sm font-semibold ${textPrimary}`}>{item.q}</span>
+                    <motion.span
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                      className={`shrink-0 ${textSecondary}`}
+                    >
+                      <ChevronDown className="h-4 w-4" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                        className="overflow-hidden"
+                      >
+                        <div className={`px-5 pb-4 text-sm leading-relaxed ${textSecondary}`}>
+                          {item.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ================================================================
+            6. 底部行动召唤卡（CTA）
+           ================================================================ */}
+        <section className="mt-24 sm:mt-32">
+          <LiquidGlassSurface
+            isDark={isDark}
+            rounded="rounded-[32px]"
+            className="px-6 py-12 text-center sm:px-12 sm:py-14"
+          >
+            <h2 className={`text-2xl font-extrabold tracking-tight sm:text-3xl ${textPrimary}`}>
+              准备好迎接更轻快的学期了吗？
+            </h2>
+            <p className={`mx-auto mt-3 max-w-md text-sm leading-relaxed ${textSecondary}`}>
+              免费、无广告、纯本地离线运行，几秒完成安装与课表同步。
+            </p>
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={handleDownloadClick}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-bold shadow-lg sm:w-auto"
+                style={{
+                  background: palette.primary,
+                  color: palette.primaryText,
+                  boxShadow: `0 12px 30px -8px ${palette.primary}80`,
+                }}
+              >
+                <Download className="h-4 w-4" />
+                <span>下载 Android 安装包（{SITE_CONFIG.versionLabel}）</span>
+              </motion.button>
+            </div>
+          </LiquidGlassSurface>
+        </section>
+      </div>
+
+      {/* 微信 / QQ 防拦截下载遮罩 */}
+      <WeChatDownloadModal
+        open={wxModalOpen}
+        onClose={() => setWxModalOpen(false)}
+        onCopyLink={handleCopyDownloadLink}
+        palette={palette}
+      />
+
+      {/* 全站高清真机截图灯箱 */}
+      <ImageLightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />
+    </>
+  );
+};
