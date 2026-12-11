@@ -35,8 +35,8 @@ export interface NudaSiteConfig {
 export const SITE_CONFIG: NudaSiteConfig = {
   appName: "Nuda 简课表",
   versionLabel: "v2.0.0",
-  apkSize: "约 5.6 MB",
-  minAndroid: "Android 8.0+",
+  apkSize: "约 5.8 MB",
+  minAndroid: "Android 12+",
   apkDownloadUrl: "",
   developerName: "0.17",
   developerBio: "独立开发者 · 个人业余学习作品",
