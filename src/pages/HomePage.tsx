@@ -252,6 +252,7 @@ export const HomePage: React.FC = () => {
         <FeatureStorySection
           isDark={isDark}
           palette={palette}
+          isLightboxOpen={lightboxItem !== null}
           onOpenLightbox={setLightboxItem}
         />
 
@@ -276,14 +277,11 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={item.q}
-                  className="overflow-hidden rounded-2xl transition-colors"
-                  style={{
-                    background: isDark ? "rgba(24, 24, 30, 0.65)" : "rgba(255, 255, 255, 0.72)",
-                    border: isDark
-                      ? "1px solid rgba(255,255,255,0.08)"
-                      : "1px solid rgba(255,255,255,0.85)",
-                    backdropFilter: "blur(16px)",
-                  }}
+                  className={`overflow-hidden rounded-[22px] transition-colors ${
+                    isDark
+                      ? "border border-white/[0.08] bg-[#1C1C1E]"
+                      : "border border-black/[0.06] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
+                  }`}
                 >
                   <button
                     type="button"

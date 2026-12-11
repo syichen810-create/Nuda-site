@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 export type NudaThemeId = "mono" | "lavender" | "rose" | "mint" | "sky";
-export type NudaColorMode = "light" | "dark";
+export type NudaColorMode = "system" | "light" | "dark";
 
 export interface NudaPaletteTokens {
   primary: string;
@@ -185,85 +185,105 @@ export const NUDA_THEMES: Record<NudaThemeId, NudaThemePreset> = {
 
 export const NUDA_THEME_LIST: NudaThemePreset[] = Object.values(NUDA_THEMES);
 
-const THEME_STORAGE_KEY = "nuda_site_theme";
-const MODE_STORAGE_KEY = "nuda_site_mode";
+const THEME_STORAGE_KEY = "nuda_site_theme_v2";
+const MODE_STORAGE_KEY = "nuda_site_mode_v2";
 
 interface ThemeContextValue {
   themeId: NudaThemeId;
   themeObj: NudaThemePreset;
+  colorMode: NudaColorMode;
   isDark: boolean;
   palette: NudaPaletteTokens;
   setThemeId: (id: NudaThemeId) => void;
+  setColorMode: (mode: NudaColorMode) => void;
   toggleDark: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function normalizeSavedTheme(raw: string | null): NudaThemeId {
-  if (!raw) return "lavender";
+  if (!raw) return "rose";
   if (raw in NUDA_THEMES) return raw as NudaThemeId;
   if (raw === "white") return "mono";
   if (raw === "pink") return "rose";
   if (raw === "green") return "mint";
   if (raw === "blue") return "sky";
-  return "lavender";
+  return "rose";
 }
 
 function readInitialTheme(): NudaThemeId {
   try {
     return normalizeSavedTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
-    return "lavender";
+    return "rose";
   }
 }
 
-function readInitialDark(): boolean {
+function readInitialColorMode(): NudaColorMode {
   try {
     const saved = window.localStorage.getItem(MODE_STORAGE_KEY);
-    if (saved === "dark") return true;
-    if (saved === "light") return false;
+    if (saved === "light" || saved === "dark" || saved === "system") return saved;
   } catch {
     // ignore
   }
-  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
-    return true;
+  return "system";
+}
+
+function readSystemDark(): boolean {
+  if (typeof window !== "undefined" && window.matchMedia) {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
   return false;
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [themeId, setThemeId] = useState<NudaThemeId>(readInitialTheme);
-  const [isDark, setIsDark] = useState<boolean>(readInitialDark);
+  const [colorMode, setColorMode] = useState<NudaColorMode>(readInitialColorMode);
+  const [systemDark, setSystemDark] = useState<boolean>(readSystemDark);
 
-  const themeObj = NUDA_THEMES[themeId] ?? NUDA_THEMES.lavender;
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches);
+    setSystemDark(mql.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  const isDark = colorMode === "system" ? systemDark : colorMode === "dark";
+
+  const themeObj = NUDA_THEMES[themeId] ?? NUDA_THEMES.rose;
   const palette = isDark ? themeObj.dark : themeObj.light;
 
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", themeId);
     root.setAttribute("data-mode", isDark ? "dark" : "light");
+    root.classList.toggle("dark", isDark);
     root.style.setProperty("--primary", palette.primary);
     root.style.setProperty("--on-primary", palette.primaryText);
     root.style.setProperty("--primary-soft", palette.primarySoft);
     root.style.setProperty("--primary-border", `${palette.primary}38`);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, themeId);
-      window.localStorage.setItem(MODE_STORAGE_KEY, isDark ? "dark" : "light");
+      window.localStorage.setItem(MODE_STORAGE_KEY, colorMode);
     } catch {
       // ignore
     }
-  }, [themeId, isDark, palette]);
+  }, [themeId, colorMode, isDark, palette]);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
       themeId,
       themeObj,
+      colorMode,
       isDark,
       palette,
       setThemeId,
-      toggleDark: () => setIsDark((d) => !d),
+      setColorMode,
+      toggleDark: () => setColorMode(isDark ? "light" : "dark"),
     }),
-    [themeId, themeObj, isDark, palette],
+    [themeId, themeObj, colorMode, isDark, palette],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

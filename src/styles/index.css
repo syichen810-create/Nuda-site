@@ -35,7 +35,7 @@
 }
 
 /* ---------- 5 套主题配色（浅色） ---------- */
-html[data-theme="white"] {
+html[data-theme="white"], html[data-theme="mono"] {
   --primary: #1E2430;
   --on-primary: #FFFFFF;
   --primary-soft: rgba(30, 36, 48, 0.09);
@@ -55,7 +55,7 @@ html[data-theme="lavender"] {
   --glow-3: rgba(236, 130, 169, 0.14);
 }
 
-html[data-theme="pink"] {
+html[data-theme="pink"], html[data-theme="rose"] {
   --primary: #DF6492;
   --on-primary: #FFFFFF;
   --primary-soft: rgba(223, 100, 146, 0.13);
@@ -65,7 +65,7 @@ html[data-theme="pink"] {
   --glow-3: rgba(139, 124, 255, 0.12);
 }
 
-html[data-theme="green"] {
+html[data-theme="green"], html[data-theme="mint"] {
   --primary: #26A264;
   --on-primary: #FFFFFF;
   --primary-soft: rgba(38, 162, 100, 0.13);
@@ -75,7 +75,7 @@ html[data-theme="green"] {
   --glow-3: rgba(59, 138, 242, 0.12);
 }
 
-html[data-theme="blue"] {
+html[data-theme="blue"], html[data-theme="sky"] {
   --primary: #3B8AF2;
   --on-primary: #FFFFFF;
   --primary-soft: rgba(59, 138, 242, 0.13);
@@ -106,7 +106,7 @@ html[data-mode="dark"] {
   --status-red: #F87171;
 }
 
-html[data-mode="dark"][data-theme="white"] {
+html[data-mode="dark"][data-theme="white"], html[data-mode="dark"][data-theme="mono"] {
   --primary: #E2E5EE;
   --on-primary: #141821;
   --primary-soft: rgba(226, 229, 238, 0.14);
@@ -126,7 +126,7 @@ html[data-mode="dark"][data-theme="lavender"] {
   --glow-3: rgba(236, 130, 169, 0.10);
 }
 
-html[data-mode="dark"][data-theme="pink"] {
+html[data-mode="dark"][data-theme="pink"], html[data-mode="dark"][data-theme="rose"] {
   --primary: #EC82A9;
   --on-primary: #260E18;
   --primary-soft: rgba(236, 130, 169, 0.18);
@@ -136,7 +136,7 @@ html[data-mode="dark"][data-theme="pink"] {
   --glow-3: rgba(155, 143, 255, 0.10);
 }
 
-html[data-mode="dark"][data-theme="green"] {
+html[data-mode="dark"][data-theme="green"], html[data-mode="dark"][data-theme="mint"] {
   --primary: #68C995;
   --on-primary: #0B2116;
   --primary-soft: rgba(104, 201, 149, 0.18);
@@ -146,7 +146,7 @@ html[data-mode="dark"][data-theme="green"] {
   --glow-3: rgba(116, 180, 255, 0.10);
 }
 
-html[data-mode="dark"][data-theme="blue"] {
+html[data-mode="dark"][data-theme="blue"], html[data-mode="dark"][data-theme="sky"] {
   --primary: #74B4FF;
   --on-primary: #0B1B30;
   --primary-soft: rgba(116, 180, 255, 0.18);
@@ -163,6 +163,18 @@ html, body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   transition: background-color 280ms ease, color 220ms ease;
+}
+
+button, a, [role="button"], [role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 body::before {

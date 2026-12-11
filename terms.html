@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="lavender" data-mode="light">
+<html lang="zh-CN" data-theme="rose" data-mode="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,14 +9,13 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("nuda_site_theme");
-          var m = localStorage.getItem("nuda_site_mode");
-          if (t) document.documentElement.setAttribute("data-theme", t);
-          if (m) {
-            document.documentElement.setAttribute("data-mode", m);
-          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-            document.documentElement.setAttribute("data-mode", "dark");
-          }
+          var t = localStorage.getItem("nuda_site_theme_v2") || "rose";
+          var m = localStorage.getItem("nuda_site_mode_v2") || "system";
+          var isDark = m === "dark" || (m === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          root.setAttribute("data-theme", t);
+          root.setAttribute("data-mode", isDark ? "dark" : "light");
+          root.classList.toggle("dark", isDark);
         } catch (e) {}
       })();
     </script>

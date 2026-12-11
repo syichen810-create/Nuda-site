@@ -34,8 +34,8 @@ const ShellBody: React.FC<PageShellProps> = ({ children, subPage = false }) => {
         }}
       />
 
-      {/* 多层缓慢呼吸的环境光斑 */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+      {/* 多层缓慢呼吸的环境光斑（仅桌面端展示，移动端保持静态零重绘 120Hz 稳态） */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 hidden overflow-hidden md:block">
         <motion.div
           animate={{ scale: [1, 1.08, 1], x: [0, 18, 0], y: [0, -14, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}

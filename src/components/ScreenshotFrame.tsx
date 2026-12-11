@@ -73,14 +73,10 @@ export const ScreenshotFrame: React.FC<ScreenshotFrameProps> = ({
         canZoom ? "cursor-zoom-in" : ""
       } ${className}`}
       surfaceStyle={{
-        background: isDark
-          ? "linear-gradient(165deg, rgba(28, 30, 40, 0.82) 0%, rgba(18, 20, 28, 0.72) 100%)"
-          : "linear-gradient(165deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.62) 100%)",
+        background: isDark ? "#1C1C1E" : "#ffffff",
         border: isDark
-          ? "1px solid rgba(255, 255, 255, 0.13)"
-          : "1px solid rgba(15, 23, 42, 0.06)",
-        backdropFilter: "blur(20px) saturate(165%)",
-        WebkitBackdropFilter: "blur(20px) saturate(165%)",
+          ? "1px solid rgba(255, 255, 255, 0.10)"
+          : "1px solid rgba(0, 0, 0, 0.06)",
       }}
     >
       {!failed ? (

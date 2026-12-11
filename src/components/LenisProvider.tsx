@@ -16,7 +16,9 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    const isTouchOrMobile =
+      window.matchMedia?.("(pointer: coarse)").matches || window.innerWidth < 768;
+    if (prefersReduced || isTouchOrMobile) return;
 
     const lenis = new Lenis({
       lerp: 0.085,
