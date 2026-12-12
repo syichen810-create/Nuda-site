@@ -201,16 +201,16 @@ export const HomePage: React.FC = () => {
               href={SITE_CONFIG.surveyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              className={`flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-5 py-3.5 text-sm font-semibold transition-colors sm:w-auto ${textPrimary}`}
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
+              className={`flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-medium opacity-90 transition-all hover:opacity-100 sm:w-auto ${textSecondary}`}
               style={{
-                background: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.82)",
-                border: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid rgba(15,23,42,0.09)",
+                background: isDark ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.58)",
+                border: isDark ? "1px solid rgba(255,255,255,0.10)" : "1px solid rgba(15,23,42,0.07)",
               }}
             >
-              <ClipboardList className="h-4 w-4 shrink-0" style={{ color: palette.primary }} />
-              <span>体验后填 30 秒校园内测问卷</span>
+              <ClipboardList className="h-3.5 w-3.5 shrink-0 opacity-80" style={{ color: palette.primary }} />
+              <span>欢迎反馈使用体验（选填）</span>
             </motion.a>
           </motion.div>
 
@@ -381,16 +381,16 @@ export const HomePage: React.FC = () => {
                 href={SITE_CONFIG.surveyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className={`inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-5 py-3.5 text-sm font-semibold transition-colors sm:w-auto ${textPrimary}`}
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                className={`inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-medium opacity-90 transition-all hover:opacity-100 sm:w-auto ${textSecondary}`}
                 style={{
-                  background: isDark ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.85)",
-                  border: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid rgba(15,23,42,0.09)",
+                  background: isDark ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.60)",
+                  border: isDark ? "1px solid rgba(255,255,255,0.10)" : "1px solid rgba(15,23,42,0.07)",
                 }}
               >
-                <ClipboardList className="h-4 w-4 shrink-0" style={{ color: palette.primary }} />
-                <span>体验后填 30 秒校园内测问卷</span>
+                <ClipboardList className="h-3.5 w-3.5 shrink-0 opacity-80" style={{ color: palette.primary }} />
+                <span>欢迎反馈使用体验（选填）</span>
               </motion.a>
             </div>
             <div className={`mt-4 flex flex-col items-center gap-1.5 text-xs ${textSecondary}`}>
