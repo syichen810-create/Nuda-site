@@ -18,8 +18,12 @@ export interface NudaSiteConfig {
   versionLabel: string;
   apkSize: string;
   minAndroid: string;
-  /** Android 安装包直链（例如 GitHub Releases .apk 地址；留空时点击下载将提示配置中） */
+  /** 国内高速主链（蒲公英分发页） */
   apkDownloadUrl: string;
+  /** GitHub Releases 官方归档备链 */
+  apkBackupDownloadUrl: string;
+  /** 校园内测问卷链接（腾讯问卷） */
+  surveyUrl: string;
   developerName: string;
   developerBio: string;
   developerUrl: string;
@@ -34,10 +38,13 @@ export interface NudaSiteConfig {
 
 export const SITE_CONFIG: NudaSiteConfig = {
   appName: "Nuda 简课表",
-  versionLabel: "v2.0.0",
-  apkSize: "约 5.8 MB",
+  versionLabel: "v2.1.0",
+  apkSize: "约 5.79 MB",
   minAndroid: "Android 12+",
-  apkDownloadUrl: "",
+  apkDownloadUrl: "https://www.pgyer.com/nudajiankebiaov",
+  apkBackupDownloadUrl:
+    "https://github.com/syichen810-create/Nuda-site/releases/download/v2.1.0/Nuda-v2.1.0-release.apk",
+  surveyUrl: "https://wj.qq.com/s2/29044370/49vu/",
   developerName: "0.17",
   developerBio: "独立开发者 · 个人业余学习作品",
   developerUrl: "https://www.douyin.com",

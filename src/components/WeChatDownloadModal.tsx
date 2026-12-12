@@ -92,12 +92,13 @@ export const WeChatDownloadModal: React.FC<WeChatDownloadModalProps> = ({
               <ExternalLink className="h-6 w-6" style={{ color: palette.primaryText }} />
             </div>
             <h3 id="wx-modal-title" className="text-lg font-bold">
-              微信 / QQ 内无法直接下载
+              微信 / QQ 内置浏览器限制直接下载
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-              请点击屏幕右上角 <span className="font-semibold text-white">···</span> 菜单，选择
-              <span className="font-semibold text-white">「在默认浏览器中打开」</span>
-              即可高速下载 Android 安装包。
+              微信/QQ 内置浏览器限制直接下载，请点击右上角{" "}
+              <span className="font-semibold text-white">⋯</span> 选择
+              <span className="font-semibold text-white">「在浏览器打开」</span>
+              即可高速下载安装。
             </p>
             <div className="mt-6 flex flex-col gap-2.5">
               <button

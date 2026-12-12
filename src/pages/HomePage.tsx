@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, Download, ExternalLink, Sparkles } from "lucide-react";
+import { ChevronDown, ClipboardList, Download, ExternalLink, Sparkles } from "lucide-react";
 import { SITE_CONFIG } from "../config/siteConfig";
 import { useNudaTheme } from "../context/ThemeContext";
 import { CampusPainPointSection } from "../components/CampusPainPointSection";
@@ -28,7 +28,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "支持哪些手机与系统版本？",
-    a: "支持 Android 12 及以上主流机型，安装包仅约 5.8 MB。原生支持浅色 / 深色模式自动切换、5 套主题配色，以及 120Hz 高刷阻尼弹簧动效。",
+    a: "支持 Android 12 及以上主流机型，安装包仅约 5.79 MB。原生支持浅色 / 深色模式自动切换、5 套主题配色，以及 120Hz 高刷阻尼弹簧动效。",
   },
 ];
 
@@ -36,6 +36,7 @@ export const HomePage: React.FC = () => {
   const { isDark, palette } = useNudaTheme();
   const [openFaq, setOpenFaq] = useState(0);
   const [wxModalOpen, setWxModalOpen] = useState(false);
+  const [pendingDownloadUrl, setPendingDownloadUrl] = useState(SITE_CONFIG.apkDownloadUrl);
   const [lightboxItem, setLightboxItem] = useState<LightboxImageItem | null>(null);
   const [toastMsg, setToastMsg] = useState("");
 
@@ -53,13 +54,14 @@ export const HomePage: React.FC = () => {
     }, 2600);
   };
 
-  const handleDownloadClick = () => {
+  const handleDownloadClick = (targetUrl: string = SITE_CONFIG.apkDownloadUrl) => {
     const params = new URLSearchParams(window.location.search);
     const isPreviewWx = params.get("preview_wx") === "1";
     const isInApp = /MicroMessenger|QQ\//i.test(navigator.userAgent);
-    const url = SITE_CONFIG.apkDownloadUrl.trim();
+    const url = targetUrl.trim();
 
     if (isPreviewWx) {
+      setPendingDownloadUrl(url || SITE_CONFIG.apkDownloadUrl);
       setWxModalOpen(true);
       return;
     }
@@ -68,14 +70,21 @@ export const HomePage: React.FC = () => {
       return;
     }
     if (isInApp) {
+      setPendingDownloadUrl(url);
       setWxModalOpen(true);
       return;
     }
     window.location.href = url;
   };
 
+  const handleBackupDownloadClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    handleDownloadClick(SITE_CONFIG.apkBackupDownloadUrl);
+  };
+
   const handleCopyDownloadLink = () => {
-    const targetUrl = SITE_CONFIG.apkDownloadUrl.trim() || window.location.href;
+    const targetUrl =
+      pendingDownloadUrl.trim() || SITE_CONFIG.apkDownloadUrl.trim() || window.location.href;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(targetUrl).catch(() => {});
     }
@@ -166,68 +175,85 @@ export const HomePage: React.FC = () => {
             的纯净本地应用全部搞定，零开屏广告、零云端上传。
           </motion.p>
 
-          {/* 主 CTA + 次操作按钮 */}
+          {/* 主 CTA + 校园内测问卷次级胶囊 */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.34 }}
-            className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+            className="mt-8 flex w-full max-w-[340px] flex-col items-center justify-center gap-3 sm:max-w-none sm:w-auto sm:flex-row sm:flex-wrap"
           >
             <motion.button
               type="button"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              onClick={handleDownloadClick}
-              className="btn-glow-breathe group flex w-full items-center justify-center gap-2.5 rounded-2xl px-7 py-3.5 text-sm font-bold transition-all sm:w-auto"
+              onClick={() => handleDownloadClick(SITE_CONFIG.apkDownloadUrl)}
+              className="btn-glow-breathe group flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-6 py-3.5 text-sm font-bold transition-all sm:w-auto sm:px-7"
               style={{
                 background: palette.primary,
                 color: palette.primaryText,
               }}
             >
-              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-              <span>下载 Android 安装包</span>
-            </motion.button>
-
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.97 }}
-              onClick={scrollToFeatures}
-              className={`flex w-full items-center justify-center gap-1.5 rounded-2xl px-5 py-3.5 text-sm font-semibold transition-colors sm:w-auto ${textPrimary}`}
-              style={{
-                background: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.78)",
-                border: isDark ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(15,23,42,0.08)",
-              }}
-            >
-              <span>浏览界面</span>
+              <Download className="h-4 w-4 shrink-0 transition-transform group-hover:translate-y-0.5" />
+              <span>立即下载 Android 版 ({SITE_CONFIG.versionLabel})</span>
             </motion.button>
 
             <motion.a
+              href={SITE_CONFIG.surveyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              href="./changelog.html"
-              className={`flex w-full items-center justify-center rounded-2xl px-4 py-3.5 text-sm font-medium opacity-80 transition-opacity hover:opacity-100 sm:w-auto ${textSecondary}`}
+              className={`flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-5 py-3.5 text-sm font-semibold transition-colors sm:w-auto ${textPrimary}`}
+              style={{
+                background: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.82)",
+                border: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid rgba(15,23,42,0.09)",
+              }}
             >
-              更新日志
+              <ClipboardList className="h-4 w-4 shrink-0" style={{ color: palette.primary }} />
+              <span>体验后填 30 秒校园内测问卷</span>
             </motion.a>
           </motion.div>
 
+          {/* 版本参数行 + GitHub Releases 备用链接 + 微信/QQ指引 */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.46 }}
-            className={`mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs tnum ${textSecondary}`}
+            className={`mt-4 flex flex-col items-center gap-2 text-xs ${textSecondary}`}
           >
-            <span>{SITE_CONFIG.minAndroid}</span>
-            <span>•</span>
-            <span>纯本地离线存储</span>
-            <span>•</span>
-            <button
-              type="button"
-              onClick={() => setWxModalOpen(true)}
-              className="inline-flex items-center gap-1 underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100"
-            >
-              <ExternalLink className="h-3 w-3" />
-              微信 / QQ 下载指引
-            </button>
+            <p className="tnum text-balance leading-relaxed">
+              {SITE_CONFIG.versionLabel} · 5.79 MB · {SITE_CONFIG.minAndroid} · 零广告纯本地离线
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+              <a
+                href={SITE_CONFIG.apkBackupDownloadUrl}
+                onClick={handleBackupDownloadClick}
+                className={`inline-flex items-center gap-1 font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-80`}
+              >
+                <Download className="h-3 w-3 shrink-0" />
+                <span>GitHub Releases 官方归档下载</span>
+              </a>
+              <span className="opacity-40">·</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setPendingDownloadUrl(SITE_CONFIG.apkDownloadUrl);
+                  setWxModalOpen(true);
+                }}
+                className="inline-flex items-center gap-1 underline decoration-dotted underline-offset-4 opacity-80 transition-opacity hover:opacity-100"
+              >
+                <ExternalLink className="h-3 w-3 shrink-0" />
+                <span>微信 / QQ 下载指引</span>
+              </button>
+              <span className="hidden opacity-40 sm:inline">·</span>
+              <button
+                type="button"
+                onClick={scrollToFeatures}
+                className="hidden underline decoration-dotted underline-offset-4 opacity-80 transition-opacity hover:opacity-100 sm:inline"
+              >
+                浏览界面
+              </button>
+            </div>
           </motion.div>
 
           {/* 三图景深悬浮陈列（真实截图，非假手机壳） */}
@@ -334,22 +360,51 @@ export const HomePage: React.FC = () => {
             <p className={`mx-auto mt-3 max-w-md text-sm leading-relaxed ${textSecondary}`}>
               免费、无广告、纯本地离线运行，几秒完成安装与课表同步。
             </p>
-            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mx-auto mt-7 flex w-full max-w-[340px] flex-col items-center justify-center gap-3 sm:max-w-none sm:w-auto sm:flex-row sm:flex-wrap">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={handleDownloadClick}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-bold shadow-lg sm:w-auto"
+                onClick={() => handleDownloadClick(SITE_CONFIG.apkDownloadUrl)}
+                className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-6 py-3.5 text-sm font-bold shadow-lg sm:w-auto sm:px-7"
                 style={{
                   background: palette.primary,
                   color: palette.primaryText,
                   boxShadow: `0 12px 30px -8px ${palette.primary}80`,
                 }}
               >
-                <Download className="h-4 w-4" />
-                <span>下载 Android 安装包（{SITE_CONFIG.versionLabel}）</span>
+                <Download className="h-4 w-4 shrink-0" />
+                <span>立即下载 Android 版 ({SITE_CONFIG.versionLabel})</span>
               </motion.button>
+
+              <motion.a
+                href={SITE_CONFIG.surveyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                className={`inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-5 py-3.5 text-sm font-semibold transition-colors sm:w-auto ${textPrimary}`}
+                style={{
+                  background: isDark ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.85)",
+                  border: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid rgba(15,23,42,0.09)",
+                }}
+              >
+                <ClipboardList className="h-4 w-4 shrink-0" style={{ color: palette.primary }} />
+                <span>体验后填 30 秒校园内测问卷</span>
+              </motion.a>
+            </div>
+            <div className={`mt-4 flex flex-col items-center gap-1.5 text-xs ${textSecondary}`}>
+              <p className="tnum text-balance leading-relaxed">
+                {SITE_CONFIG.versionLabel} · 5.79 MB · {SITE_CONFIG.minAndroid} · 零广告纯本地离线
+              </p>
+              <a
+                href={SITE_CONFIG.apkBackupDownloadUrl}
+                onClick={handleBackupDownloadClick}
+                className={`inline-flex items-center gap-1 font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-80`}
+              >
+                <Download className="h-3 w-3 shrink-0" />
+                <span>GitHub Releases 官方归档下载</span>
+              </a>
             </div>
           </LiquidGlassSurface>
         </section>
