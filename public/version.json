@@ -1,10 +1,11 @@
 {
-  "versionCode": 20100,
-  "versionName": "2.1.0",
-  "releaseDate": "2026-12-12",
+  "versionCode": 20004,
+  "versionName": "2.1.1",
+  "releaseDate": "2026-12-13",
   "apkSize": "5.79 MB",
+  "sha256": "B5CA997DE50F19EB6448175450D54AF1C5EC3F7A1EB6B8E64359E8B358054BD2",
   "downloadUrl": "https://www.pgyer.com/nudajiankebiaov",
-  "backupDownloadUrl": "https://github.com/syichen810-create/Nuda-site/releases/download/v2.1.0/Nuda-v2.1.0-release.apk",
+  "backupDownloadUrl": "https://github.com/syichen810-create/Nuda-site/releases/download/v2.1.1/Nuda-v2.1.1-release.apk",
   "highlights": [
     "全新 4-Tab 液态玻璃底栏（首页 · 课表 · 校园 · 我的），重击课表秒切周/日视图",
     "全解耦校园服务台：4G 宿舍水控直控、三色呼吸灯状态识别与通知栏一键停水",
