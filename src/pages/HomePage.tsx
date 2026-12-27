@@ -28,7 +28,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "支持哪些手机与系统版本？",
-    a: "支持 Android 12 及以上主流机型，安装包仅约 5.79 MB。原生支持浅色 / 深色模式自动切换、5 套主题配色，以及 120Hz 高刷阻尼弹簧动效。",
+    a: "支持 Android 12 及以上主流机型，提供完整版（45.85 MB，含离线图片识别）与轻量版（9.27 MB，无 OCR）双版本可选。原生支持浅色 / 深色模式自动切换、5 套主题配色，以及 120Hz 高刷阻尼弹簧动效。",
   },
 ];
 
@@ -77,9 +77,12 @@ export const HomePage: React.FC = () => {
     window.location.href = url;
   };
 
-  const handleBackupDownloadClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleBackupDownloadClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetUrl: string = SITE_CONFIG.apkBackupDownloadUrl,
+  ) => {
     e.preventDefault();
-    handleDownloadClick(SITE_CONFIG.apkBackupDownloadUrl);
+    handleDownloadClick(targetUrl);
   };
 
   const handleCopyDownloadLink = () => {
@@ -170,9 +173,11 @@ export const HomePage: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.24 }}
             className={`mx-auto mt-5 max-w-xl text-balance text-sm leading-relaxed sm:text-base ${textSecondary}`}
           >
-            课表、实况提醒、宿舍水控、第二课堂与空教室——一个{" "}
-            <span className={`font-semibold ${textPrimary}`}>{SITE_CONFIG.apkSize}</span>{" "}
-            的纯净本地应用全部搞定，零开屏广告、零云端上传。
+            课表、实况提醒、宿舍水控、第二课堂与空教室——一个纯净本地应用全部搞定，提供{" "}
+            <span className={`font-semibold tnum ${textPrimary}`}>完整版（{SITE_CONFIG.apkSize}）</span>{" "}
+            与{" "}
+            <span className={`font-semibold tnum ${textPrimary}`}>轻量版（{SITE_CONFIG.liteApkSize}）</span>{" "}
+            可选，零开屏广告、零云端上传。
           </motion.p>
 
           {/* 主 CTA + 校园内测问卷次级胶囊 */}
@@ -194,7 +199,7 @@ export const HomePage: React.FC = () => {
               }}
             >
               <Download className="h-4 w-4 shrink-0 transition-transform group-hover:translate-y-0.5" />
-              <span>立即下载 Android 版 ({SITE_CONFIG.versionLabel})</span>
+              <span>立即下载完整版 ({SITE_CONFIG.versionLabel})</span>
             </motion.button>
 
             <motion.a
@@ -214,7 +219,7 @@ export const HomePage: React.FC = () => {
             </motion.a>
           </motion.div>
 
-          {/* 版本参数行 + GitHub Releases 备用链接 + 微信/QQ指引 */}
+          {/* 版本参数行 + 轻量版入口 + GitHub Releases 备用链接 + 微信/QQ指引 */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -222,17 +227,37 @@ export const HomePage: React.FC = () => {
             className={`mt-4 flex flex-col items-center gap-2 text-xs ${textSecondary}`}
           >
             <p className="tnum text-balance leading-relaxed">
-              {SITE_CONFIG.versionLabel} · 5.79 MB · {SITE_CONFIG.minAndroid} · 零广告纯本地离线
+              {SITE_CONFIG.versionLabel} 完整版（含离线图片识别）· {SITE_CONFIG.apkSize} · {SITE_CONFIG.minAndroid} · 零广告纯本地离线
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
-              <a
-                href={SITE_CONFIG.apkBackupDownloadUrl}
-                onClick={handleBackupDownloadClick}
-                className={`inline-flex items-center gap-1 font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-80`}
+              <button
+                type="button"
+                onClick={() => handleDownloadClick(SITE_CONFIG.liteApkDownloadUrl)}
+                className={`inline-flex items-center gap-1 font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-85`}
               >
                 <Download className="h-3 w-3 shrink-0" />
-                <span>GitHub Releases 官方归档下载</span>
-              </a>
+                <span>轻量版下载（{SITE_CONFIG.liteApkSize}，无 OCR）</span>
+              </button>
+              <span className="opacity-40">·</span>
+              <span className="inline-flex items-center gap-1">
+                <span>GitHub 备用下载（</span>
+                <a
+                  href={SITE_CONFIG.apkBackupDownloadUrl}
+                  onClick={(e) => handleBackupDownloadClick(e, SITE_CONFIG.apkBackupDownloadUrl)}
+                  className={`font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-80`}
+                >
+                  完整版
+                </a>
+                <span className="opacity-50">/</span>
+                <a
+                  href={SITE_CONFIG.liteApkBackupDownloadUrl}
+                  onClick={(e) => handleBackupDownloadClick(e, SITE_CONFIG.liteApkBackupDownloadUrl)}
+                  className={`font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-80`}
+                >
+                  轻量版
+                </a>
+                <span>）</span>
+              </span>
               <span className="opacity-40">·</span>
               <button
                 type="button"
@@ -374,7 +399,7 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 <Download className="h-4 w-4 shrink-0" />
-                <span>立即下载 Android 版 ({SITE_CONFIG.versionLabel})</span>
+                <span>立即下载完整版 ({SITE_CONFIG.versionLabel})</span>
               </motion.button>
 
               <motion.a
@@ -395,16 +420,38 @@ export const HomePage: React.FC = () => {
             </div>
             <div className={`mt-4 flex flex-col items-center gap-1.5 text-xs ${textSecondary}`}>
               <p className="tnum text-balance leading-relaxed">
-                {SITE_CONFIG.versionLabel} · 5.79 MB · {SITE_CONFIG.minAndroid} · 零广告纯本地离线
+                {SITE_CONFIG.versionLabel} 完整版（含离线图片识别）· {SITE_CONFIG.apkSize} · {SITE_CONFIG.minAndroid} · 零广告纯本地离线
               </p>
-              <a
-                href={SITE_CONFIG.apkBackupDownloadUrl}
-                onClick={handleBackupDownloadClick}
-                className={`inline-flex items-center gap-1 font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-80`}
-              >
-                <Download className="h-3 w-3 shrink-0" />
-                <span>GitHub Releases 官方归档下载</span>
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleDownloadClick(SITE_CONFIG.liteApkDownloadUrl)}
+                  className={`inline-flex items-center gap-1 font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-85`}
+                >
+                  <Download className="h-3 w-3 shrink-0" />
+                  <span>轻量版下载（{SITE_CONFIG.liteApkSize}，无 OCR）</span>
+                </button>
+                <span className="opacity-40">·</span>
+                <span className="inline-flex items-center gap-1">
+                  <span>GitHub 备用下载（</span>
+                  <a
+                    href={SITE_CONFIG.apkBackupDownloadUrl}
+                    onClick={(e) => handleBackupDownloadClick(e, SITE_CONFIG.apkBackupDownloadUrl)}
+                    className={`font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-80`}
+                  >
+                    完整版
+                  </a>
+                  <span className="opacity-50">/</span>
+                  <a
+                    href={SITE_CONFIG.liteApkBackupDownloadUrl}
+                    onClick={(e) => handleBackupDownloadClick(e, SITE_CONFIG.liteApkBackupDownloadUrl)}
+                    className={`font-medium underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-100 ${textPrimary} opacity-80`}
+                  >
+                    轻量版
+                  </a>
+                  <span>）</span>
+                </span>
+              </div>
             </div>
           </LiquidGlassSurface>
         </section>

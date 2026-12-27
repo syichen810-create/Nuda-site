@@ -1,16 +1,39 @@
 {
-  "versionCode": 20004,
-  "versionName": "2.1.1",
-  "releaseDate": "2026-12-13",
-  "apkSize": "5.79 MB",
-  "sha256": "B5CA997DE50F19EB6448175450D54AF1C5EC3F7A1EB6B8E64359E8B358054BD2",
+  "versionCode": 20200,
+  "versionName": "2.2.0",
+  "releaseDate": "2026-12-27",
+  "apkSize": "45.85 MB",
+  "apkBytes": 48077844,
+  "sha256": "2D9F9F2FF42E30E358C8135BFCB225A89F46643216E3246532DE7F4929D5954E",
   "downloadUrl": "https://www.pgyer.com/nudajiankebiaov",
-  "backupDownloadUrl": "https://github.com/syichen810-create/Nuda-site/releases/download/v2.1.1/Nuda-v2.1.1-release.apk",
+  "backupDownloadUrl": "https://github.com/syichen810-create/Nuda-site/releases/download/v2.2.0/Nuda-v2.2.0-Full-release.apk",
+  "editions": {
+    "full": {
+      "label": "完整版（含离线图片识别）",
+      "apkSize": "45.85 MB",
+      "apkBytes": 48077844,
+      "sha256": "2D9F9F2FF42E30E358C8135BFCB225A89F46643216E3246532DE7F4929D5954E",
+      "downloadUrl": "https://www.pgyer.com/nudajiankebiaov",
+      "backupDownloadUrl": "https://github.com/syichen810-create/Nuda-site/releases/download/v2.2.0/Nuda-v2.2.0-Full-release.apk"
+    },
+    "lite": {
+      "label": "轻量版（无 OCR）",
+      "apkSize": "9.27 MB",
+      "apkBytes": 9725182,
+      "sha256": "E29C3A930D0F7793057E5588E6966852634EF5A0776AE0A6CB81049BA38DCAAC",
+      "downloadUrl": "https://www.pgyer.com/4fd9f23565e4b4412274b9c98074cdf6",
+      "backupDownloadUrl": "https://github.com/syichen810-create/Nuda-site/releases/download/v2.2.0/Nuda-v2.2.0-Lite-release.apk"
+    }
+  },
+  "feedbackGroup": {
+    "name": "Nuda简课表反馈群",
+    "qqGroupNumber": "2151113953"
+  },
   "highlights": [
-    "全新 4-Tab 液态玻璃底栏（首页 · 课表 · 校园 · 我的），重击课表秒切周/日视图",
-    "全解耦校园服务台：4G 宿舍水控直控、三色呼吸灯状态识别与通知栏一键停水",
-    "独立全屏第二课堂页，支持扫码签到签退、预约提醒、奖项申报与排行榜",
-    "课前提醒与活动提醒双引擎，支持桌面课表小组件、5 套主题配色与本地 JSON 备份",
-    "新增 6 页全景新用户指引与可实时搜索的「使用帮助」中心"
+    "支持 Excel、PDF 和图片课表导入（完整版内置 PP-OCRv5 离线识别模型，轻量版支持 Excel / PDF）",
+    "支持识别调课、停课及考试通知，完整版支持通过截图直接识别教学通知",
+    "优化考试安排、多阶段提醒及周/日课表与桌面小组件联动",
+    "优化教务登录态保护、静默续期与本地 JSON 数据备份体验",
+    "新增关于页用户反馈群直达入口与一次性版本更新提示"
   ]
 }

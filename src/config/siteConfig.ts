@@ -18,16 +18,28 @@ export interface NudaSiteConfig {
   versionLabel: string;
   apkSize: string;
   minAndroid: string;
-  /** 国内高速主链（蒲公英分发页） */
+  /** 国内高速主链（蒲公英分发页 · 完整版） */
   apkDownloadUrl: string;
-  /** GitHub Releases 官方归档备链 */
+  /** GitHub Releases 官方归档备链（完整版） */
   apkBackupDownloadUrl: string;
+  /** 完整版 APK SHA-256 校验码 */
+  apkSha256: string;
+  /** 轻量版体积标注 */
+  liteApkSize: string;
+  /** 国内高速主链（蒲公英分发页 · 轻量版） */
+  liteApkDownloadUrl: string;
+  /** GitHub Releases 官方归档备链（轻量版） */
+  liteApkBackupDownloadUrl: string;
+  /** 轻量版 APK SHA-256 校验码 */
+  liteApkSha256: string;
   /** 校园内测问卷链接（腾讯问卷） */
   surveyUrl: string;
   developerName: string;
   developerBio: string;
   developerUrl: string;
   feedbackEmail: string;
+  feedbackGroupName: string;
+  feedbackGroupNumber: string;
   heroScreenshots: {
     left: { src: string; filename: string; title: string; subtitle: string };
     center: { src: string; filename: string; title: string; subtitle: string };
@@ -38,17 +50,25 @@ export interface NudaSiteConfig {
 
 export const SITE_CONFIG: NudaSiteConfig = {
   appName: "Nuda 简课表",
-  versionLabel: "v2.1.1",
-  apkSize: "约 5.79 MB",
+  versionLabel: "v2.2.0",
+  apkSize: "45.85 MB",
   minAndroid: "Android 12+",
   apkDownloadUrl: "https://www.pgyer.com/nudajiankebiaov",
   apkBackupDownloadUrl:
-    "https://github.com/syichen810-create/Nuda-site/releases/download/v2.1.1/Nuda-v2.1.1-release.apk",
+    "https://github.com/syichen810-create/Nuda-site/releases/download/v2.2.0/Nuda-v2.2.0-Full-release.apk",
+  apkSha256: "2D9F9F2FF42E30E358C8135BFCB225A89F46643216E3246532DE7F4929D5954E",
+  liteApkSize: "9.27 MB",
+  liteApkDownloadUrl: "https://www.pgyer.com/4fd9f23565e4b4412274b9c98074cdf6",
+  liteApkBackupDownloadUrl:
+    "https://github.com/syichen810-create/Nuda-site/releases/download/v2.2.0/Nuda-v2.2.0-Lite-release.apk",
+  liteApkSha256: "E29C3A930D0F7793057E5588E6966852634EF5A0776AE0A6CB81049BA38DCAAC",
   surveyUrl: "https://wj.qq.com/s2/29044370/49vu/",
   developerName: "0.17",
   developerBio: "独立开发者 · 个人业余学习作品",
-  developerUrl: "https://www.douyin.com",
+  developerUrl: "https://v.douyin.com/SZXOzkTF1jk/",
   feedbackEmail: "3446770334@qq.com",
+  feedbackGroupName: "Nuda简课表反馈群",
+  feedbackGroupNumber: "2151113953",
 
   heroScreenshots: {
     left: {

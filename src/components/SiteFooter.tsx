@@ -38,8 +38,17 @@ export const SiteFooter: React.FC = () => {
         <p className={`mx-auto mt-5 max-w-xl text-xs leading-relaxed ${textSecondary}`}>
           非官方个人业余学习项目 · 免费无商业盈利 · 纯本地离线运行 · 无开发者云端服务器
         </p>
-        <p className={`mt-2 text-[11px] opacity-60 ${textSecondary}`}>
-          © 2026 {SITE_CONFIG.appName} · 开发者 {SITE_CONFIG.developerName}
+        <p className={`mt-2 text-[11px] tnum opacity-65 ${textSecondary}`}>
+          © 2026 {SITE_CONFIG.appName} · 开发者{" "}
+          <a
+            href={SITE_CONFIG.developerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-dotted underline-offset-2 transition-opacity hover:opacity-100"
+          >
+            {SITE_CONFIG.developerName}
+          </a>{" "}
+          · 反馈 QQ 群 {SITE_CONFIG.feedbackGroupNumber}
         </p>
       </div>
     </footer>

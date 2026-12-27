@@ -27,7 +27,7 @@ export const TermsPage: React.FC = () => {
           Nuda 简课表用户协议
         </h1>
         <p className="mt-1.5 text-[12.5px] tnum" style={{ color: "var(--text-muted)" }}>
-          更新日期：2026 年 12 月
+          更新日期：2026 年 12 月 27 日
         </p>
 
         <div className="mt-6 space-y-6 text-[14px] leading-[1.8]" style={{ color: "var(--text-secondary)" }}>
@@ -48,6 +48,7 @@ export const TermsPage: React.FC = () => {
               <li>您应仅在个人合法拥有的账号与设备范围内使用本应用提供的课表查看、同步、提醒及辅助功能。</li>
               <li>请勿利用本应用实施高频异常请求、自动化刷取或任何违反校园网络管理规定及法律法规的行为。</li>
               <li>涉及考勤签到、活动报名、水控开停等重要操作时，请以对应官方系统最终记录为准。</li>
+              <li>v2.2.0 提供完整版（含离线图片识别）与轻量版（纯课表核心功能），所有解析结果（课表、通知与考试安排）均需用户自行核对确认。</li>
             </ul>
           </section>
 
