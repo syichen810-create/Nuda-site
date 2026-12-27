@@ -292,21 +292,6 @@ html[data-mode="dark"] .nuda-liquid-glass-refract {
   animation: glowPulse 3.2s ease-in-out infinite;
 }
 
-/* 原生 <dialog> 弹窗滚动隔离与高遮蔽背板 */
-dialog.nuda-release-dialog:modal {
-  overscroll-behavior: contain;
-  max-height: calc(100dvh - 2rem);
-  overflow-y: auto;
-}
-
-dialog.nuda-release-dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.62);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
