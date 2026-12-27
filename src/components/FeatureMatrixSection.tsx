@@ -17,6 +17,7 @@ import {
   Smartphone,
   Sparkles,
 } from "lucide-react";
+import { SITE_CONFIG } from "../config/siteConfig";
 import type { NudaPaletteTokens } from "../context/ThemeContext";
 import { MobileAutoScrollTrack } from "./MobileAutoScrollTrack";
 import { SpotlightCard } from "./SpotlightCard";
@@ -137,7 +138,7 @@ const MATRIX_TABS: Array<{ id: MatrixTabId; label: string; cards: MatrixCardItem
       {
         icon: ShieldCheck,
         title: "极轻体积 & 硬件加密",
-        desc: "约 5.6 MB 无广告无追踪，凭据经 Android Keystore 硬件加密，支持本地 JSON 一键备份。",
+        desc: `轻量版仅 ${SITE_CONFIG.liteApkSize}（完整版 ${SITE_CONFIG.apkSize} 含离线 OCR），无广告无追踪，凭据经 Android Keystore 硬件加密，支持本地 JSON 一键备份。`,
       },
     ],
   },
@@ -222,7 +223,7 @@ export const FeatureMatrixSection: React.FC<FeatureMatrixSectionProps> = ({
           ALL-IN-ONE CAPABILITIES
         </span>
         <h2 className={`mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl ${textPrimary}`}>
-          16 项宝藏功能，全在 5.6 MB 之中
+          16 项核心能力，轻量版仅 {SITE_CONFIG.liteApkSize}
         </h2>
         <p className={`mt-2 text-sm leading-relaxed ${textSecondary}`}>
           切换下方分类，探索 Nuda 简课表覆盖的每一个校园细节。
@@ -348,7 +349,9 @@ export const FeatureMatrixSection: React.FC<FeatureMatrixSectionProps> = ({
         style={{ color: "#71717a" }}
       >
         <Feather className="h-3.5 w-3.5 shrink-0" style={{ color: palette.primary }} />
-        <span>以上全部功能均已内置于单个约 5.6 MB 原生安装包，无需额外插件</span>
+        <span>
+          以上全部功能均已内置于纯净原生安装包（轻量版 {SITE_CONFIG.liteApkSize} / 完整版 {SITE_CONFIG.apkSize}），无需额外插件
+        </span>
       </div>
     </section>
   );

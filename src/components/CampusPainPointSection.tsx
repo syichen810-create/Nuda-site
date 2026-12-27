@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Award, Building2, CheckCircle2, Clock, Droplets, X } from "lucide-react";
+import { SITE_CONFIG } from "../config/siteConfig";
 import { useNudaTheme, type NudaPaletteTokens } from "../context/ThemeContext";
 import { MobileAutoScrollTrack } from "./MobileAutoScrollTrack";
 import { SpotlightCard } from "./SpotlightCard";
@@ -35,7 +36,7 @@ const PAIN_POINTS: PainPointItem[] = [
       { text: "常驻提醒，点开秒进今日时间轴，重击底栏快切周 / 日视图。" },
     ],
     badgeType: "pill",
-    badgeText: "5.6 MB · 0 广告",
+    badgeText: `轻量版 ${SITE_CONFIG.liteApkSize} · 0 广告`,
   },
   {
     id: "dorm-water",

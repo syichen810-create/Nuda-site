@@ -10,6 +10,7 @@ import { HeroGallery } from "../components/HeroGallery";
 import { HighlightStrip } from "../components/HighlightStrip";
 import { ImageLightbox, type LightboxImageItem } from "../components/ImageLightbox";
 import { LiquidGlassSurface } from "../components/LiquidGlassSurface";
+import { ReleaseNotesModal } from "../components/ReleaseNotesModal";
 import { TextBlurReveal } from "../components/TextBlurReveal";
 import { WeChatDownloadModal } from "../components/WeChatDownloadModal";
 
@@ -35,6 +36,7 @@ const FAQ_ITEMS = [
 export const HomePage: React.FC = () => {
   const { isDark, palette } = useNudaTheme();
   const [openFaq, setOpenFaq] = useState(0);
+  const [releaseModalOpen, setReleaseModalOpen] = useState(false);
   const [wxModalOpen, setWxModalOpen] = useState(false);
   const [pendingDownloadUrl, setPendingDownloadUrl] = useState(SITE_CONFIG.apkDownloadUrl);
   const [lightboxItem, setLightboxItem] = useState<LightboxImageItem | null>(null);
@@ -147,23 +149,26 @@ export const HomePage: React.FC = () => {
               }}
             />
 
-            <div
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tnum"
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              aria-haspopup="dialog"
+              onClick={() => setReleaseModalOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold tnum transition-shadow hover:shadow-sm"
               style={{
                 background: palette.primarySoft,
                 color: palette.primary,
-                border: `1px solid ${palette.primary}25`,
+                border: `1px solid ${palette.primary}30`,
               }}
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>
-                Android · {SITE_CONFIG.versionLabel} · {SITE_CONFIG.apkSize}
-              </span>
-            </div>
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>Android · {SITE_CONFIG.versionLabel} · 查看更新与版本 ›</span>
+            </motion.button>
           </motion.div>
 
           <TextBlurReveal
-            lines={["轻量专注的", "本地校园课表"]}
+            lines={["离线专注的", "跨校智能课表"]}
             className={`text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[60px] lg:leading-[1.1] ${textPrimary}`}
           />
 
@@ -171,12 +176,12 @@ export const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.24 }}
-            className={`mx-auto mt-5 max-w-xl text-balance text-sm leading-relaxed sm:text-base ${textSecondary}`}
+            className={`mx-auto mt-5 max-w-2xl text-balance text-sm leading-relaxed sm:text-base ${textSecondary}`}
           >
-            课表、实况提醒、宿舍水控、第二课堂与空教室——一个纯净本地应用全部搞定，提供{" "}
-            <span className={`font-semibold tnum ${textPrimary}`}>完整版（{SITE_CONFIG.apkSize}）</span>{" "}
+            支持跨校 Excel、PDF 与图片课表端侧离线识别，智能解析教学通知与调课，联动考试提醒与桌面组件，并内置校园实用工具；提供{" "}
+            <span className={`font-semibold tnum ${textPrimary}`}>完整版 ({SITE_CONFIG.apkSize})</span>{" "}
             与{" "}
-            <span className={`font-semibold tnum ${textPrimary}`}>轻量版（{SITE_CONFIG.liteApkSize}）</span>{" "}
+            <span className={`font-semibold tnum ${textPrimary}`}>轻量版 ({SITE_CONFIG.liteApkSize})</span>{" "}
             可选，零开屏广告、零云端上传。
           </motion.p>
 
@@ -456,6 +461,15 @@ export const HomePage: React.FC = () => {
           </LiquidGlassSurface>
         </section>
       </div>
+
+      {/* 按需弹出的 v2.2.0 更新与双版本对比弹窗 */}
+      <ReleaseNotesModal
+        open={releaseModalOpen}
+        onClose={() => setReleaseModalOpen(false)}
+        onCopied={() => showToast(`已复制 QQ 群号 ${SITE_CONFIG.feedbackGroupNumber}`)}
+        isDark={isDark}
+        palette={palette}
+      />
 
       {/* 微信 / QQ 防拦截下载遮罩 */}
       <WeChatDownloadModal

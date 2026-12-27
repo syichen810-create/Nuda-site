@@ -10,6 +10,7 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
+import { SITE_CONFIG } from "../config/siteConfig";
 import type { NudaPaletteTokens } from "../context/ThemeContext";
 import { MobileAutoScrollTrack } from "./MobileAutoScrollTrack";
 
@@ -19,7 +20,7 @@ interface HighlightStripProps {
 }
 
 const HIGHLIGHTS = [
-  { icon: Zap, label: "0 开屏广告 · 约 5.6 MB 秒开" },
+  { icon: Zap, label: `0 开屏广告 · 轻量版 ${SITE_CONFIG.liteApkSize} 秒开` },
   { icon: Droplets, label: "水控三色呼吸灯 · 出门前判忙闲" },
   { icon: BellRing, label: "二课抢报 & 开场双提醒" },
   { icon: Sparkles, label: "HyperOS 超级岛 / 实况通知" },
