@@ -91,7 +91,7 @@ for(const [id,[heading,description,body]] of Object.entries(pages)){
     robots:cfg.allowSearchIndex?'index, follow, max-image-preview:large':'noindex, nofollow',
     pageURL:cfg.siteURL+(home?'':file),schema:home?'<script type="application/ld+json">'+inline(schema)+'</script>':'',
     preload:home?'<link rel="preload" as="image" href="./assets/campus.webp" fetchpriority="high">':'',
-    content:home?body:`<article class="document ${id}"><a href="./index.html" class="text-link back">{{i:ChevronLeft}} 返回首页</a><h1>${heading}</h1><p>Nuda 简课表 · ${id==='changelog'?'Android 版':'更新于 '+cfg.policyDate}</p>${body}</article>`
+    content:home?body:`<article class="document ${id}"><a href="./index.html" class="text-link back">{{i:ChevronLeft}} 返回首页</a><h1>${heading}</h1><p>Nuda 简课表 · ${id==='changelog'?'Android 版':'更新于 '+(id==='privacy'?cfg.privacyDate:cfg.policyDate)}</p>${body}</article>`
   }
   const out=render(read('src/layout.html'),props)
   writeFileSync(file,out+'\n')

@@ -11,7 +11,7 @@
 
 ## 上线时
 
-当前交付保存在本机。历史站点目录、线上仓库和线上应用均未修改。
+[正式站点](https://syichen810-create.github.io/Nuda-site/) 在 GitHub Pages 运行。仅公开构建结果，Android 安装包和更新清单沿用 v2.2.0。
 
 1. 解压部署包，将里面的全部内容放到静态网站目录，保持 index.html 在站点根层。也可以直接使用 [dist](./dist/) 的内容。请保留 .nojekyll，并允许 downloads 下两个 APK 文件下载。服务器可为 .apk 设置 `application/vnd.android.package-archive`。
 2. 页面地址默认沿用 [原 GitHub Pages 位置](https://syichen810-create.github.io/Nuda-site/)，链接与下载支持子目录。若使用其他域名或路径，先改 [src/config.json](./src/config.json) 里的 siteURL，再运行 `npm run build`，以便分享图和规范网址指向新站。若希望搜索引擎收录，将同一文件的 allowSearchIndex 改为 true。默认沿用旧站的 noindex、nofollow。
@@ -29,7 +29,15 @@
 
 - 从本地文件、回环地址或局域网预览时，二维码与复制链接使用相应的蒲公英地址，这样手机也能打开。蒲公英的轻量版页面可能提示换到最新版，下载轻量版时应保留约 9.3 MB 的包。
 - 从公开域名访问时，二维码打开当前站点并选中相应版本，复制链接指向本站对应 APK。微信和 QQ 中会显示前往系统浏览器的指引。
-- 班群海报固定指向[当前完整版蒲公英页](https://www.pgyer.com/nudajiankebiaov)。它可以独立使用，后续发布时请核对目标版本。
+- 本站导出的通用班群海报指向官网，使用独立的 `poster_home` 来源。
+
+### 校园宣传
+
+纸卡和周边直达官网。链接的 `utm_source` 可取 `card_day`、`card_exam`、`bookmark`、`planner`、`tent`、`poster_day`、`poster_exam`、`text_day`、`text_exam` 或 `poster_home`。考试周的入口展示考试安排，其他入口展示课表。不要把可识别个人的信息写入参数。
+
+[宣传来源脚本](./assets/campaign.js) 仅在本站正式域名与路径启用。按照来源和北京时间日期汇总页面访问，以及首次有效下载点击。下载按钮在微信打开操作提示、打开选择框、复制链接等操作均不算下载。浏览器同一标签页同一来源 30 分钟内尽量去重。跨设备打开、浏览器限制、网络故障和链接转发会影响结果。访问和点击均无法证明实际安装。汇总服务不可用时下载仍能独立完成。用户可在[官网隐私说明](./privacy.html#promotion)关闭统计。Android 应用不使用这项网页统计。
+
+在带来源的官网地址末尾添加 `&nuda_test=1` 可测试独立的诊断通道。正式报表排除诊断请求。换域名需要同步调整计数端允许的来源和已经印出的二维码指向。
 
 ## 日常维护
 

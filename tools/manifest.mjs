@@ -17,7 +17,7 @@ export const packages = Object.fromEntries(['full','lite'].map(key=>{
 }))
 export const files = [
   ...pages,'app-icon.png','version.json','.nojekyll',
-  'assets/main.js','assets/nuda.css','assets/share.jpg',
+  'assets/main.js','assets/campaign.js','assets/nuda.css','assets/share.jpg',
   ...['campus','classroom','folder','night','nuda'].map(name=>'assets/'+name+'.webp'),
   ...['font.css','nuda-sc.woff2','OFL.txt','Noto-OFL.txt'].map(name=>'assets/fonts/'+name),
   ...['qr.min.js','QR-LICENSE.txt','Lucide-LICENSE.txt'].map(name=>'assets/vendor/'+name),

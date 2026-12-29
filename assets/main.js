@@ -167,6 +167,9 @@
     const direct = "./downloads/"+new URL(info.backupDownloadUrl).pathname.split("/").pop();
     const publicPage=new URL("./index.html",location.href);
     publicPage.search="?edition="+selected;
+    const source=document.documentElement.dataset.promo;
+    if(source)publicPage.searchParams.set("utm_source",source);
+    if(source && params.get("nuda_test")==="1")publicPage.searchParams.set("nuda_test","1");
     publicPage.hash="download";
     // A local file or loopback URL cannot be opened by another device.
     const qrTarget=localPreview?info.downloadUrl:publicPage.href;
@@ -222,11 +225,14 @@
         e.preventDefault();
         openPicker(data.apk);
       } else {
+        if(e.isTrusted && !e.defaultPrevented)window.dispatchEvent(new CustomEvent("nuda:download",{detail:data.apk}));
         notify("已请求下载"+editionNames[data.apk]+"，可在浏览器下载列表中查看");
       }
     } else if(target.hasAttribute("data-backup") && inApp){
       e.preventDefault();
       copyValue(target.href,"已复制备用链接，请在系统浏览器打开");
+    } else if(target.hasAttribute("data-backup") && !cannotInstall && e.isTrusted && !e.defaultPrevented){
+      window.dispatchEvent(new CustomEvent("nuda:download",{detail:selected}));
     } else if(target.hasAttribute("data-copy-url")){
       copyValue(copiedUrl,"已复制"+editionNames[selected]+"下载链接");
     } else if(data.copy){

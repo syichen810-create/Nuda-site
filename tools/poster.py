@@ -6,21 +6,24 @@ root=Path(__file__).resolve().parents[1]
 (root/'preview').mkdir(exist_ok=True)
 (root/'.checks').mkdir(exist_ok=True)
 release=json.loads((root/'version.json').read_text(encoding='utf-8'))
-target=release['editions']['full']['downloadUrl']
+target=json.loads((root/'src/config.json').read_text(encoding='utf-8'))['siteURL']+'?utm_source=poster_home'
 with sync_playwright() as p:
  b=p.chromium.launch()
  pg=b.new_page(viewport=dict(width=432,height=768),device_scale_factor=2.5 if 'full' in sys.argv else 1,reduced_motion='reduce',locale='zh-CN',is_mobile=True)
  pg.goto((root/'index.html').as_uri())
  pg.evaluate("document.fonts.ready")
- pg.evaluate("""release=>{
-  document.querySelector('.scan-cta').click()
-  const code=document.querySelector('#code-box svg').cloneNode(true)
-  document.getElementById('picker').close()
+ pg.evaluate("""({release,target})=>{
+  const qr=window.qrcode(0,"Q")
+  qr.addData(target,"Byte")
+  qr.make()
+  const template=document.createElement("template")
+  template.innerHTML=qr.createSvgTag({cellSize:4,margin:16,scalable:true})
+  const code=template.content.firstElementChild
   const pane=document.createElement('div')
   pane.className='poster-action'
   const msg=document.createElement('div')
   const label=document.createElement('strong')
-  label.append('扫码免费下载完整版',document.querySelector('.text-link svg').cloneNode(true))
+  label.append('扫码进入官网',document.querySelector('.text-link svg').cloneNode(true))
   const small=document.createElement('p')
   small.textContent='v'+release.versionName+'   ·   Android 12+   ·   arm64-v8a'
   const sign=document.createElement('p')
@@ -28,7 +31,7 @@ with sync_playwright() as p:
   msg.append(label,small,sign)
   pane.append(msg,code)
   document.querySelector('main').append(pane)
- }""",release)
+ }""",{'release':release,'target':target})
  pg.add_style_tag(content="""
  .bar-in{justify-content:center;min-height:70px}
  .bar{position:absolute}

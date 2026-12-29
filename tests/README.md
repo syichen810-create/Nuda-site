@@ -20,9 +20,11 @@ npm run preview
 python -X utf8 tests/verify.py http://127.0.0.1:4173/Nuda-site/ --dist
 python -X utf8 tests/edge.py http://127.0.0.1:4173/Nuda-site/
 python -X utf8 tests/audit.py http://127.0.0.1:4173/Nuda-site/
+python -X utf8 tests/campaign.py
 ```
 
 - verify 检查两个安装包的下载与 SHA-256、两个版本的二维码、站内交互、截图画廊、文档跳转和移动浏览器提示。公开域名通过请求拦截映射到本地文件。
+- campaign 默认离线模拟正式来源，检查十个物料入口、首次点击、重复刷新、微信交接、隐私开关和失败降级。`--live` 专用于线上诊断计数，附加 `--online` 时同时访问已发布的官网，下载仍用本地测试文件代替。
 - edge 发送浏览器触摸事件，检查滑动、缩放、受限剪贴板、旧链接、脚本关闭和不同屏幕尺寸。
 - audit 对主页、弹窗、校园服务、截图和文档运行 axe-core 检查。自动检查不能替代人工使用辅助技术进行测试。
 - 测试场景基于 v2.2.0。画廊数量、文案或反馈方式变化时需同步更新对应断言。
