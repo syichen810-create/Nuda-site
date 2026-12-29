@@ -78,7 +78,7 @@ function render(input, props) {
   return html
 }
 const pages={
-  index:['Nuda 简课表 · 合肥经济学院同学的安卓课表','支持合肥经济学院教务导入、课前实况提醒、考试安排、空教室查询、第二课堂和宿舍用水。免费下载 Nuda 简课表 Android 完整版或轻量版。',read('src/hero.html')+'\n'+read('src/features.html')],
+  index:['Nuda 简课表','支持合肥经济学院教务导入、课前实况提醒、考试安排、空教室查询、第二课堂和宿舍用水。免费下载 Nuda 简课表 Android 完整版或轻量版。',read('src/hero.html')+'\n'+read('src/features.html')],
   privacy:['隐私政策','Nuda 简课表本地存储、权限与校园服务联网说明。',read('src/privacy.html')],
   terms:['用户协议','Nuda 简课表使用规范、服务说明与联系方式。',read('src/terms.html')],
   changelog:['更新日志','查看 Nuda 简课表各版本的新功能与改进。',changes]
