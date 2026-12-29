@@ -1,0 +1,19 @@
+{
+  "siteURL": "https://syichen810-create.github.io/Nuda-site/",
+  "allowSearchIndex": false,
+  "minAndroid": "Android 12+",
+  "developer": "0.17",
+  "feedbackEmail": "3446770334@qq.com",
+  "survey": "https://wj.qq.com/s2/29044370/49vu/",
+  "policyDate": "2026-12-27",
+  "gallery": [
+    ["schedule", "一周课表", "周视图把上课节次、教学楼和考试排在一起。"],
+    ["day", "一天的安排", "切到日视图，按时间顺序看当天的课。"],
+    ["home", "今日首页", "接下来上什么课、哪天考试，打开就能看。"],
+    ["exams", "考试安排", "期末周按场次列出时间、考场和已录入的座位号。"],
+    ["campus", "校园服务", "在同一页查看宿舍用水、二课和学业工具。"],
+    ["erke", "第二课堂", "从活动广场找活动，查看报名时间。"],
+    ["gpa", "学分绩点", "按学分查看各科成绩和加权绩点。"],
+    ["mine", "我的", "设置提醒、调整外观，也可以在这里做本地备份。"]
+  ]
+}

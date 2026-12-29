@@ -1,0 +1,16 @@
+<dialog class="gallery-dialog" id="gallery" aria-labelledby="shot-title">
+  <div class="gallery-in">
+    <div class="gallery-bar"><span>真机截图</span><span id="shot-counter">1 / {{galleryCount}}</span><button type="button" class="icon-btn" data-close aria-label="关闭截图">{{i:X}}</button></div>
+    <div class="gallery-content" tabindex="0" aria-label="可左右滑动或按方向键切换，点击图片放大或还原">
+      <button type="button" class="icon-btn prev" data-turn="-1" aria-label="上一张">{{i:ChevronLeft}}</button>
+      <div class="shot-window">
+        <button type="button" id="zoom" aria-label="放大截图" aria-pressed="false">
+          <img id="gallery-image" alt="一周课表">
+        </button>
+      </div>
+      <button type="button" class="icon-btn next" data-turn="1" aria-label="下一张">{{i:ChevronRight}}</button>
+    </div>
+    <div class="gallery-meta" aria-live="polite"><h2 id="shot-title">一周课表</h2><p id="shot-detail"></p></div>
+    <div class="gallery-dots" role="group" aria-label="选择截图">{{dots}}</div>
+  </div>
+</dialog>

@@ -1,31 +1,192 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="rose" data-mode="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta
-      name="description"
-      content="Nuda 简课表隐私政策：离线优先的跨校课表解析、纯本地数据与 Keystore 加密存储说明，零开发者后台采集。"
-    />
-    <title>隐私政策 · Nuda 简课表</title>
-    <link rel="icon" type="image/png" href="./app-icon.png" />
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("nuda_site_theme_v2") || "rose";
-          var m = localStorage.getItem("nuda_site_mode_v2") || "system";
-          var isDark = m === "dark" || (m === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-          var root = document.documentElement;
-          root.setAttribute("data-theme", t);
-          root.setAttribute("data-mode", isDark ? "dark" : "light");
-          root.classList.toggle("dark", isDark);
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="./src/entries/privacy.tsx"></script>
-  </body>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf5ff">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Nuda 简课表本地存储、权限与校园服务联网说明。">
+  <meta name="format-detection" content="telephone=no">
+  <title>隐私政策 · Nuda 简课表</title>
+  <meta property="og:site_name" content="Nuda 简课表">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="隐私政策 · Nuda 简课表">
+  <meta property="og:description" content="Nuda 简课表本地存储、权限与校园服务联网说明。">
+  <meta property="og:image" content="https://syichen810-create.github.io/Nuda-site/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Nuda 简课表与合肥经济学院校园插画">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://syichen810-create.github.io/Nuda-site/privacy.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://syichen810-create.github.io/Nuda-site/privacy.html">
+  <link rel="icon" type="image/png" href="./app-icon.png">
+  <link rel="apple-touch-icon" href="./app-icon.png">
+  
+  <link rel="stylesheet" href="./assets/fonts/font.css">
+  <link rel="stylesheet" href="./assets/nuda.css">
+  
+  <script src="./assets/vendor/qr.min.js" defer></script>
+  <script src="./assets/main.js" defer></script>
+</head>
+<body id="top" class="document-page">
+  <a class="skip" href="#main">跳到正文</a>
+<header class="bar" id="site-bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="./index.html#top" rel="home" aria-label="Nuda 简课表首页"><img src="./app-icon.png" width="42" height="42" alt=""><span>Nuda <b>简课表</b></span></a>
+    <nav id="navigation" aria-label="主导航">
+      <a href="./index.html#experience">功能体验</a>
+      <a href="./index.html#campus">校园服务</a>
+      <a href="./index.html#questions">常见问题</a>
+      <a href="./changelog.html">更新日志</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="nav-download" href="./index.html#download" data-picker="full"><svg class="ico i-Download" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg><span>立即下载</span></a>
+      <button class="hamburger icon-btn" type="button" aria-label="展开导航" aria-controls="navigation" aria-expanded="false"><svg class="ico i-Menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg><svg class="ico i-X" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    </div>
+  </div>
+</header>
+  <main id="main"><article class="document privacy"><a href="./index.html" class="text-link back"><svg class="ico i-ChevronLeft" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> 返回首页</a><h1>隐私政策</h1><p>Nuda 简课表 · 更新于 2026-12-27</p><section>
+  <h2>
+    一、核心原则：零开发者后台采集
+  </h2>
+  <p>
+    本应用<strong>不设立任何开发者后台服务器</strong>，不接入任何第三方广告、统计分析或行为追踪 SDK。开发者无法、也不会收集、查看或存储您的姓名、学号、课表内容、考试记录、设备标识或聊天通知原文。
+  </p>
+</section>
+ <section>
+  <h2>
+    二、本地数据存储、加密与备份
+  </h2>
+  <ul>
+    <li>
+      <strong>课表、调课与考试数据</strong>：学期、课程、节次时间、调课/停课/补课记录、考试安排、桌面小组件配置与提醒设置全部存储于您手机本地的应用私有目录中。
+    </li>
+    <li>
+      <strong>会话与凭据保护</strong>：当您主动使用校园教务系统同步、第二课堂或 4G 宿舍水控功能时，相关本地会话与凭据均采用 Android Keystore 硬件级 AES-GCM 加密保存，并显式排除在系统云端自动备份之外。
+    </li>
+    <li>
+      <strong>JSON 本地备份与导出</strong>：您可主动将学期、课程、作息、调课记录、考试安排与考试提醒配置导出为本地 JSON 文件；导出内容不包含任何账号密码、加密会话或识别模型文件。
+    </li>
+  </ul>
+</section>
+ <section>
+  <h2>
+    三、文件、剪贴板与端侧识别说明
+  </h2>
+  <ul>
+    <li>
+      <strong>主动读取剪贴板</strong>：仅在您主动点击「粘贴通知」时，于前台单次读取一次系统剪贴板用于本地解析教学与考试通知；不后台监听剪贴板，不上传或持久化保存剪贴板原文。
+    </li>
+    <li>
+      <strong>系统选择器访问文件与图片</strong>：课表导入与图片通知截图均通过 Android 系统文件选择器（SAF）或系统图片选择器（Photo Picker）仅访问您主动选中的单个文件，不申请全盘存储权限。
+    </li>
+    <li>
+      <strong>Excel 与 PDF 本地解析</strong>：完整版与轻量版均在手机本地离线解析 Excel（.xls / .xlsx）与文字型 PDF 课表，文件内容不会离开您的设备。
+    </li>
+    <li>
+      <strong>完整版离线图片识别（OCR）</strong>：完整版随安装包内置 PP-OCRv5 离线识别模型（无需联网下载），在独立本地进程中完成课表图片与教学通知截图的文字识别；首次使用时释放至应用内部私有目录（已排除系统云备份），图片副本与临时识别结果在取消、报错或退出预览后自动清理，不上传至任何服务器。
+    </li>
+    <li>
+      <strong>轻量版说明</strong>：轻量版不包含 PP-OCRv5 模型、ONNX Runtime 运行库与图片识别功能；从完整版切换至轻量版时，仅自动清理可再生成的 OCR 模型副本与临时缓存，不会影响您的课表、考试或原始图片。
+    </li>
+  </ul>
+</section>
+ <section>
+  <h2>
+    四、联网范围与系统权限说明
+  </h2>
+  <ul>
+    <li>
+      <strong>网络访问权限（按需直连）</strong>：本应用并非所有功能均完全无需联网。仅在您主动使用教务课表/考试同步、空闲教室与成绩查询、第二课堂或 4G 宿舍水控服务时，由您的手机直连对应的校园或服务提供方接口；不向任何开发者服务器发送请求。
+    </li>
+    <li>
+      <strong>相机权限</strong>：仅在您主动打开「扫一扫」用于绑定水控设备或扫描第二课堂签到码时调用，扫码结果仅在本地内存中实时解码，不保存照片或视频。
+    </li>
+    <li>
+      <strong>通知与精确闹钟权限</strong>：仅用于按您设定的时间触发课前提醒、考试提醒、活动提醒及用水期间的常驻停水通知。
+    </li>
+    <li>
+      <strong>前台定位权限（按需）</strong>：仅在您主动点击需要地理围栏校验的打卡功能时按需申请，不申请后台定位权限，不留存历史轨迹。
+    </li>
+  </ul>
+</section>
+ <section>
+  <h2>
+    五、数据自主管理与彻底清除
+  </h2>
+  <p>
+    您拥有本地数据的完全控制权。您可以在各模块内随时退出登录以清除对应的加密会话，或在「我的 → 数据备份与恢复」中重置本地数据；卸载应用或清除应用数据时，本机私有目录中的全部课表、考试、缓存与识别组件将被系统彻底销毁。
+  </p>
+</section>
+ <section>
+  <h2>
+    六、联系与反馈
+  </h2>
+  <p>
+    如您对本隐私政策有任何疑问或建议，可通过应用内「关于 → 意见反馈」发送邮件至
+    <a href="mailto:3446770334@qq.com">3446770334@qq.com</a>，或加入Nuda简课表反馈群（QQ 群 <span>2151113953</span>）与开发者交流。
+  </p>
+</section></article></main>
+  <footer class="footer">
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="brand" href="./index.html#top"><img src="./app-icon.png" loading="lazy" alt="" width="38" height="38"><span>Nuda <b>简课表</b></span></a>
+      <nav aria-label="页脚导航">
+        <a href="./changelog.html">更新日志</a><a href="./privacy.html">隐私政策</a><a href="./terms.html">用户协议</a>
+        <a href="mailto:3446770334@qq.com">联系开发者</a>
+        <a href="https://wj.qq.com/s2/29044370/49vu/" target="_blank" rel="noopener noreferrer">反馈问卷（需登录）<svg class="ico i-ArrowUpRight" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      </nav>
+      <a class="icon-btn top-link" href="#top" aria-label="回到顶部"><svg class="ico i-ArrowUp" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a>
+    </div>
+    <div class="foot-info">
+      <span>© 2026 Nuda 简课表 <span class="dev-dot">·</span> 独立开发者 0.17</span>
+      <span>个人免费作品，与合肥经济学院及相关服务平台无隶属关系。</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="get-dialog dialog" id="picker" aria-labelledby="picker-title">
+  <div class="dialog-in">
+    <button type="button" data-close class="icon-btn quit" aria-label="关闭下载窗口"><svg class="ico i-X" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    <div class="picker-heading">
+      <img alt="" src="./app-icon.png" width="48" height="48">
+      <div><h2 id="picker-title">下载 Nuda 简课表</h2><p>v2.2.0 · Android 12+ · arm64-v8a</p></div>
+    </div>
+    <div class="edition-toggle" role="group" aria-label="安装版本">
+      <button type="button" data-edition="full" aria-pressed="true">完整版 <small>45.85 MB</small></button>
+      <button type="button" data-edition="lite" aria-pressed="false">轻量版 <small>9.27 MB</small></button>
+    </div>
+    <p class="edition-tip" aria-live="polite" id="picker-benefit">支持教务、Excel 和 PDF 导入，还能离线识别课表和通知截图。</p>
+    <button type="button" id="mobile-qr" aria-controls="qr-stage" aria-expanded="false"><svg class="ico i-QrCode" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg> <span>显示下载二维码</span></button>
+    <div class="qr-area" id="qr-stage">
+      <div id="code-box" role="img" aria-label="完整版下载二维码"></div>
+      <p id="scan-caption">用安卓手机扫码下载</p>
+    </div>
+    <div class="guide" hidden aria-live="polite">
+      <div><svg class="ico i-Smartphone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><strong id="guide-title">在系统浏览器中下载</strong></div>
+      <p id="guide-detail"></p>
+    </div>
+    <div class="picker-action">
+      <a class="ts-button primary" data-apk="full" href="./downloads/Nuda-v2.2.0-Full-release.apk" download><svg class="ico i-Download" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg><span id="download-name">下载完整版 APK</span></a>
+      <button type="button" class="ts-button copy-link" data-copy-url><svg class="ico i-Copy" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>复制链接</span></button>
+    </div>
+    <p class="backup">备用下载<a href="https://www.pgyer.com/nudajiankebiaov" target="_blank" rel="noopener noreferrer" id="pgy" data-backup>蒲公英 <svg class="ico i-ArrowUpRight" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://github.com/syichen810-create/Nuda-site/releases/download/v2.2.0/Nuda-v2.2.0-Full-release.apk" id="github" data-backup>GitHub <svg class="ico i-ArrowUpRight" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></p>
+    <p class="lite-notice" hidden>在蒲公英请保留当前约 9.3 MB 的版本。跳转「最新版本」会切换到完整版。</p>
+    <details class="checks">
+      <summary>查看 SHA-256 校验值 <svg class="ico i-ChevronDown" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+      <div><code id="sha-code">2D9F9F2FF42E30E358C8135BFCB225A89F46643216E3246532DE7F4929D5954E</code><button type="button" aria-label="复制 SHA-256 校验值" class="icon-btn" data-copy="2D9F9F2FF42E30E358C8135BFCB225A89F46643216E3246532DE7F4929D5954E"><svg class="ico i-Copy" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></div>
+    </details>
+    <input id="url-manual" aria-label="可手动复制的下载链接" class="manual" hidden readonly>
+    <div aria-live="polite" class="modal-status" role="status"></div>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<dialog id="manual-copy" class="dialog" aria-labelledby="copy-title"><div class="dialog-in">
+  <button type="button" data-close class="icon-btn quit" aria-label="关闭"><svg class="ico i-X" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+  <h2 id="copy-title">长按或选中以下内容复制</h2>
+  <input id="value-manual" readonly aria-label="待复制的内容" class="manual">
+</div></dialog><script id="download-data" type="application/json">{"full":{"label":"完整版（含离线图片识别）","apkSize":"45.85 MB","apkBytes":48077844,"sha256":"2D9F9F2FF42E30E358C8135BFCB225A89F46643216E3246532DE7F4929D5954E","downloadUrl":"https://www.pgyer.com/nudajiankebiaov","backupDownloadUrl":"https://github.com/syichen810-create/Nuda-site/releases/download/v2.2.0/Nuda-v2.2.0-Full-release.apk"},"lite":{"label":"轻量版（无 OCR）","apkSize":"9.27 MB","apkBytes":9725182,"sha256":"E29C3A930D0F7793057E5588E6966852634EF5A0776AE0A6CB81049BA38DCAAC","downloadUrl":"https://www.pgyer.com/4fd9f23565e4b4412274b9c98074cdf6","backupDownloadUrl":"https://github.com/syichen810-create/Nuda-site/releases/download/v2.2.0/Nuda-v2.2.0-Lite-release.apk"}}</script>
+</body>
 </html>

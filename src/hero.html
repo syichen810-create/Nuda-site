@@ -1,0 +1,56 @@
+<section class="hero ts-showcase" aria-labelledby="hero-title">
+  <img class="landscape" width="1837" height="856" alt="" src="./assets/campus.webp" fetchpriority="high">
+  <div class="wrap hero-in">
+    <div class="intro">
+      <p class="for-school">{{i:GraduationCap}} 为合肥经济学院同学打造</p>
+      <h1 id="hero-title" class="title">下一节课，<br><span>抬手就知道<span class="end-stop">。</span><svg class="swash" viewBox="0 0 353 23" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M5 18Q137 -2 348 11M202 12Q266 10 319 17" stroke="currentColor" stroke-linecap="round" stroke-width="7"/></svg></span></h1>
+      <p class="context">一键导入教务课表，锁屏就能看时间和教室。<br class="wide-only">查空教室、报二课、宿舍打水，都在 Nuda 简课表。</p>
+      <div class="action">
+        <a href="{{fullPath}}" download data-apk="full" class="ts-button primary hero-cta">
+          {{android}}<span>免费下载安卓版</span>
+        </a>
+        <a class="ts-button scan-cta" href="#download" data-picker="full">
+          {{i:QrCode}}<span class="desktop-label">扫码下载</span><span class="mobile-label">选择版本</span>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <a href="./changelog.html" aria-label="查看 v{{version}} 更新日志">v{{version}}</a><i></i><span>{{minAndroid}}</span><i></i><span>无广告</span><i></i><a href="#download" data-picker="lite" class="lite-quick">轻量版 {{liteSize}} {{i:ChevronRight}}</a>
+      </div>
+    </div>
+    <div class="hero-art work">
+      <div class="flight" aria-hidden="true">
+        <svg viewBox="0 0 337 144" fill="none">
+          <path class="trail" d="M3 136c56 5 146-15 155-57 6-29-44-22-35 10 10 37 82 33 126-30" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="6 10"/>
+          <g class="airplane">
+            <path d="m233 41 93-36-42 64-19-19-15 13 2-17z" fill="#fff"/>
+            <path d="M251 46 326 5 264 50l-14 13z" fill="#91b1fb"/>
+            <path d="m250 63 14-13 10 9z" fill="#678ce9"/>
+            <path d="m264 50 62-45-42 64z" fill="#eaf4ff"/>
+            <path d="m233 41 93-36-75 41z" fill="white"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float-phone">
+        <button type="button" class="phone hero-phone" data-gallery="schedule" aria-label="放大浏览 Nuda 简课表真机截图">
+          <span class="side-keys"></span>
+          <span class="bezel">
+            <img class="screen" src="./screenshots/schedule.webp" width="780" height="1695" fetchpriority="high" alt="Nuda 周课表真机界面，课程分色，显示时间、教室和考试">
+            <span class="camera"></span>
+          </span>
+          <span class="lens">{{i:ZoomIn}}</span>
+        </button>
+      </div>
+      <a href="#experience" class="class-pop" aria-label="体验课前提醒示例，深度学习原理，信工楼 A204">
+        <span class="bell-bubble">{{i:BellRing}}</span>
+        <span class="pop-text"><span class="pop-sub">还有 10 分钟上课</span><strong>深度学习原理</strong><span class="pop-time">08:00 <i></i> 信工楼 A204</span></span>
+      </a>
+      <div class="buddy">
+        <img src="./assets/nuda.webp" width="650" height="650" alt="" fetchpriority="high">
+      </div>
+      <svg class="twinkle twinkle-a" viewBox="0 0 44 50" fill="currentColor" aria-hidden="true"><path d="M19 4Q22-3 25 4C27 17 31 20 41 22Q47 25 41 28C30 30 27 34 25 46Q22 53 19 46C17 34 14 30 3 28Q-3 25 3 22C14 20 17 17 19 4"/></svg>
+      <svg class="twinkle twinkle-b" viewBox="0 0 44 50" fill="currentColor" aria-hidden="true"><path d="M19 4Q22-3 25 4C27 17 31 20 41 22Q47 25 41 28C30 30 27 34 25 46Q22 53 19 46C17 34 14 30 3 28Q-3 25 3 22C14 20 17 17 19 4"/></svg>
+      <svg class="twinkle twinkle-c" viewBox="0 0 44 50" fill="currentColor" aria-hidden="true"><path d="M19 4Q22-3 25 4C27 17 31 20 41 22Q47 25 41 28C30 30 27 34 25 46Q22 53 19 46C17 34 14 30 3 28Q-3 25 3 22C14 20 17 17 19 4"/></svg>
+    </div>
+  </div>
+  <a href="#experience" class="down" aria-label="向下体验功能">{{i:ChevronDown}}</a>
+</section>

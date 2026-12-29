@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf5ff">
+  <meta name="robots" content="{{robots}}">
+  <meta name="description" content="{{description}}">
+  <meta name="format-detection" content="telephone=no">
+  <title>{{title}}</title>
+  <meta property="og:site_name" content="Nuda 简课表">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{siteURL}}assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Nuda 简课表与合肥经济学院校园插画">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="{{pageURL}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{pageURL}}">
+  <link rel="icon" type="image/png" href="./app-icon.png">
+  <link rel="apple-touch-icon" href="./app-icon.png">
+  {{preload}}
+  <link rel="stylesheet" href="./assets/fonts/font.css">
+  <link rel="stylesheet" href="./assets/nuda.css">
+  {{schema}}
+  <script src="./assets/vendor/qr.min.js" defer></script>
+  <script src="./assets/main.js" defer></script>
+</head>
+<body id="top" class="{{bodyClass}}">
+  {{header}}
+  <main id="main">{{content}}</main>
+  {{footer}}
+  {{dialogs}}
+</body>
+</html>

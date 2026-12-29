@@ -1,0 +1,42 @@
+<dialog class="get-dialog dialog" id="picker" aria-labelledby="picker-title">
+  <div class="dialog-in">
+    <button type="button" data-close class="icon-btn quit" aria-label="关闭下载窗口">{{i:X}}</button>
+    <div class="picker-heading">
+      <img alt="" src="./app-icon.png" width="48" height="48">
+      <div><h2 id="picker-title">下载 Nuda 简课表</h2><p>v{{version}} · {{minAndroid}} · arm64-v8a</p></div>
+    </div>
+    <div class="edition-toggle" role="group" aria-label="安装版本">
+      <button type="button" data-edition="full" aria-pressed="true">完整版 <small>{{fullSize}}</small></button>
+      <button type="button" data-edition="lite" aria-pressed="false">轻量版 <small>{{liteSize}}</small></button>
+    </div>
+    <p class="edition-tip" aria-live="polite" id="picker-benefit">支持教务、Excel 和 PDF 导入，还能离线识别课表和通知截图。</p>
+    <button type="button" id="mobile-qr" aria-controls="qr-stage" aria-expanded="false">{{i:QrCode}} <span>显示下载二维码</span></button>
+    <div class="qr-area" id="qr-stage">
+      <div id="code-box" role="img" aria-label="完整版下载二维码"></div>
+      <p id="scan-caption">用安卓手机扫码下载</p>
+    </div>
+    <div class="guide" hidden aria-live="polite">
+      <div>{{i:Smartphone}}<strong id="guide-title">在系统浏览器中下载</strong></div>
+      <p id="guide-detail"></p>
+    </div>
+    <div class="picker-action">
+      <a class="ts-button primary" data-apk="full" href="{{fullPath}}" download>{{i:Download}}<span id="download-name">下载完整版 APK</span></a>
+      <button type="button" class="ts-button copy-link" data-copy-url>{{i:Copy}}<span>复制链接</span></button>
+    </div>
+    <p class="backup">备用下载<a href="{{fullPgyer}}" target="_blank" rel="noopener noreferrer" id="pgy" data-backup>蒲公英 {{i:ArrowUpRight}}</a><a href="{{fullGithub}}" id="github" data-backup>GitHub {{i:ArrowUpRight}}</a></p>
+    <p class="lite-notice" hidden>在蒲公英请保留当前约 {{liteRoundedSize}} 的版本。跳转「最新版本」会切换到完整版。</p>
+    <details class="checks">
+      <summary>查看 SHA-256 校验值 {{i:ChevronDown}}</summary>
+      <div><code id="sha-code">{{fullSha}}</code><button type="button" aria-label="复制 SHA-256 校验值" class="icon-btn" data-copy="{{fullSha}}">{{i:Copy}}</button></div>
+    </details>
+    <input id="url-manual" aria-label="可手动复制的下载链接" class="manual" hidden readonly>
+    <div aria-live="polite" class="modal-status" role="status"></div>
+  </div>
+</dialog>
+{{gallery}}
+<div class="toast" role="status" aria-live="polite"></div>
+<dialog id="manual-copy" class="dialog" aria-labelledby="copy-title"><div class="dialog-in">
+  <button type="button" data-close class="icon-btn quit" aria-label="关闭">{{i:X}}</button>
+  <h2 id="copy-title">长按或选中以下内容复制</h2>
+  <input id="value-manual" readonly aria-label="待复制的内容" class="manual">
+</div></dialog>

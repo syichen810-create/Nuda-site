@@ -1,29 +1,15 @@
 {
-  "name": "nuda-site",
+  "name": "nuda-campus-site",
+  "version": "2.2.0",
+  "description": "Nuda 简课表官网，静态 HTML 与本地安卓安装包",
   "private": true,
-  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "render": "node tools/render.mjs",
+    "test": "node --check assets/main.js && node tools/check.mjs",
+    "dev": "node tools/render.mjs && node tools/serve.mjs",
+    "build": "node tools/render.mjs && node tools/check.mjs && node tools/package.mjs",
+    "preview": "node tools/serve.mjs --dist"
   },
-  "dependencies": {
-    "lenis": "^1.3.1",
-    "lucide-react": "^0.511.0",
-    "motion": "^12.12.1",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.1.7",
-    "@types/node": "^22.15.18",
-    "@types/react": "^19.1.4",
-    "@types/react-dom": "^19.1.5",
-    "@vitejs/plugin-react": "^4.4.1",
-    "tailwindcss": "^4.1.7",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5"
-  }
+  "engines": { "node": ">=20" }
 }
