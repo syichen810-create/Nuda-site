@@ -9,7 +9,7 @@ dist=root/'dist'
 home=json.loads((root/'src/config.json').read_text(encoding='utf-8'))['siteURL']
 origin=home.rstrip('/').rsplit('/',1)[0]
 api='https://nuda-campus-metrics.ngoc-le-9613.chatgpt.site'
-keys=["card_day","card_exam","bookmark","planner","tent","poster_day","poster_exam","text_day","text_exam","poster_home"]
+keys=["card_day","card_exam","bookmark","planner","tent","poster_day","poster_exam","text_day","text_exam","poster_home","duo_day","duo_exam"]
 check=root/'.checks'
 check.mkdir(exist_ok=True)
 seen=[]
@@ -66,17 +66,18 @@ def press(sel):
 with sync_playwright() as pw:
  b=pw.chromium.launch()
  if live:
-  for k in ('card_day','card_exam'):
+  for k in ('card_day','card_exam','duo_day','duo_exam'):
    new()
    with t.expect_response(lambda r:r.url==api+'/v1/test',timeout=35000) as res:
     arrive(k,'&nuda_test=1')
    assert res.value.status==204
    t.wait_for_timeout(150)
    with t.expect_response(lambda r:r.url==api+'/v1/test',timeout=25000) as res:
-    press('.hero-cta' if k=='card_day' else 'a[data-apk=lite]:visible')
+    press('.hero-cta' if k.endswith('_day') else 'a[data-apk=lite]:visible')
    assert res.value.status==204
-   expected([k+'.visit',k+('.full' if k=='card_day' else '.lite')])
+   expected([k+'.visit',k+('.full' if k.endswith('_day') else '.lite')])
    assert all(x[1]==api+'/v1/test' for x in seen)
+   assert ('哪天考' in t.locator('h1').inner_text())==k.endswith('_exam')
    snap('smoke-'+k)
    print('live diagnostics',k,responses,flush=True)
    close()

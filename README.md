@@ -33,7 +33,7 @@
 
 ### 校园宣传
 
-纸卡和周边直达官网。链接的 `utm_source` 可取 `card_day`、`card_exam`、`bookmark`、`planner`、`tent`、`poster_day`、`poster_exam`、`text_day`、`text_exam` 或 `poster_home`。考试周的入口展示考试安排，其他入口展示课表。不要把可识别个人的信息写入参数。
+纸卡和周边直达官网。链接的 `utm_source` 可取 `card_day`、`card_exam`、`duo_day`、`duo_exam`、`bookmark`、`planner`、`tent`、`poster_day`、`poster_exam`、`text_day`、`text_exam` 或 `poster_home`。日夜覆膜卡正面使用 `duo_day`，背面使用 `duo_exam`，与原有两款纸卡分开汇总。考试相关的入口展示考试安排，其他入口展示课表。不要把可识别个人的信息写入参数。
 
 [宣传来源脚本](./assets/campaign.js) 仅在本站正式域名与路径启用。按照来源和北京时间日期汇总页面访问，以及首次有效下载点击。下载按钮在微信打开操作提示、打开选择框、复制链接等操作均不算下载。浏览器同一标签页同一来源 30 分钟内尽量去重。跨设备打开、浏览器限制、网络故障和链接转发会影响结果。访问和点击均无法证明实际安装。汇总服务不可用时下载仍能独立完成。用户可在[官网隐私说明](./privacy.html#promotion)关闭统计。Android 应用不使用这项网页统计。
 

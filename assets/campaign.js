@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const home = new URL(document.currentScript.dataset.home);
-  const sources = new Set(["card_day","card_exam","bookmark","planner","tent","poster_day","poster_exam","text_day","text_exam","poster_home"]);
+  const sources = new Set(["card_day","card_exam","bookmark","planner","tent","poster_day","poster_exam","text_day","text_exam","poster_home","duo_day","duo_exam"]);
   const args = new URLSearchParams(location.search);
   const tag = args.getAll("utm_source");
   const explicit = tag.length === 1 && sources.has(tag[0]) ? tag[0] : null;
