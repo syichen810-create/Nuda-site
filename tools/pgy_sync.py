@@ -153,7 +153,8 @@ def inspect(path, row):
     signer=sp.check_output(['java','-jar',str(TOOLS/'lib/apksigner.jar'),'verify','--print-certs',path],
                            text=True, encoding='utf-8',errors='replace')
     certs=re.findall(r'^Signer #\d+ certificate SHA-256 digest: (\w+)',signer,re.M)
-    require(certs==[CERT], 'Nuda 签名不符')
+    require(bool(certs), 'apksigner 未返回预期格式的证书指纹')
+    require(certs==[CERT], 'Nuda 签名不符，未发布')
     info=sp.check_output([str(TOOLS/'aapt'),'dump','badging',path],encoding='utf-8',errors='replace')
     pkg=re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'",info)
     require(pkg and pkg[1]==PACKAGE and int(pkg[2])==row['code'] and pkg[3].removeprefix('v')==row['version']
@@ -181,9 +182,12 @@ def collect(pair, current, dry):
     for idx,row in enumerate(pair):
         path=WORK/f'build-{idx}.apk'
         download(row,path)
+        sha=hashlib.sha256(path.read_bytes()).hexdigest().upper()
+        if dry and row['code']==current['versionCode']:
+            require(sha in [entry['sha256'] for entry in current['editions'].values()], '同版文件 SHA-256 不符')
+            report(f"build {row['build']} 文件与官网对应的 SHA-256 一致。")
         kind=inspect(path,row)
         require(kind not in bundle,'两个包为同一类型，等待同一版本的完整版和轻量版')
-        sha=hashlib.sha256(path.read_bytes()).hexdigest().upper()
         if dry and row['code']==current['versionCode']:
             require(sha==current['editions'][kind]['sha256'],'蒲公英与官网同版文件不一致，不覆盖现有文件')
         bundle[kind]=dict(row,path=str(path),sha=sha)
@@ -231,6 +235,13 @@ def main():
     dry=os.getenv('CHECK_ONLY')=='true'
     if sys.argv[1]=='plan':
         pair=plan(current,dry)
+        if not pair and not dry and current.get('releaseTag'):
+            # Retry deployment if the previous release was committed but Pages was interrupted.
+            with urllib.request.urlopen(SITE+'version.json?release='+current['releaseTag'],timeout=20) as resp:
+                live=json.load(resp)
+            if int(live['versionCode']) < int(current['versionCode']):
+                report('GitHub Pages 还未发布仓库里的版本，重新部署。')
+                output('recover','yes')
         if pair:
             save(WORK/'pair.json', pair)
             output('pair','yes')

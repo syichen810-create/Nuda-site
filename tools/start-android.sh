@@ -5,7 +5,9 @@ image='system-images;android-33;google_apis;x86_64'
 sdk="$ANDROID_HOME"
 export PATH="$sdk/cmdline-tools/latest/bin:$sdk/emulator:$sdk/platform-tools:$PATH"
 sudo chown "$(id -u)" /dev/kvm
-sdkmanager --install "emulator" "$image" > "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
+export BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+echo "BUILD_TOOLS=$BUILD_TOOLS" >> "$GITHUB_ENV"
+sdkmanager --install "emulator" "build-tools;36.0.0" "$image" > "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
 export ANDROID_USER_HOME="$HOME/.android"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
 mkdir -p "$ANDROID_AVD_HOME"
