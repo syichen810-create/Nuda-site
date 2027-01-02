@@ -1,6 +1,10 @@
 # Nuda 简课表官网
 
-面向合肥经济学院同学，配套 [Nuda v2.2.0](https://github.com/syichen810-create/Nuda-site/releases/tag/v2.2.0) 的 Android 下载站。整个站点可离线浏览，演示只使用示例数据，无需登录教务或连接任何校园系统。
+面向合肥经济学院同学，配套 [Nuda 最新正式版](https://github.com/syichen810-create/Nuda-site/releases/latest) 的 Android 下载站。整个站点可离线浏览，演示只使用示例数据，无需登录教务或连接任何校园系统。
+
+## 蒲公英自动同步
+
+在蒲公英原应用下上传同一新版的两个正式包并填写说明。官网按半小时检查，验签后一起发布。首次获取代码先运行 `npm run build`，它会自动补齐本机缺少的新版 APK。详见[同步说明](./蒲公英自动同步.md)和[执行记录](https://github.com/syichen810-create/Nuda-site/actions/workflows/sync.yml)。
 
 ## 直接使用
 
@@ -11,7 +15,7 @@
 
 ## 上线时
 
-[正式站点](https://syichen810-create.github.io/Nuda-site/) 在 GitHub Pages 运行。仅公开构建结果，Android 安装包和更新清单沿用 v2.2.0。
+[正式站点](https://syichen810-create.github.io/Nuda-site/) 在 GitHub Pages 运行。仅公开构建结果，当前版本以[线上清单](https://syichen810-create.github.io/Nuda-site/version.json)为准。
 
 1. 解压部署包，将里面的全部内容放到静态网站目录，保持 index.html 在站点根层。也可以直接使用 [dist](./dist/) 的内容。请保留 .nojekyll，并允许 downloads 下两个 APK 文件下载。服务器可为 .apk 设置 `application/vnd.android.package-archive`。
 2. 页面地址默认沿用 [原 GitHub Pages 位置](https://syichen810-create.github.io/Nuda-site/)，链接与下载支持子目录。若使用其他域名或路径，先改 [src/config.json](./src/config.json) 里的 siteURL，再运行 `npm run build`，以便分享图和规范网址指向新站。若希望搜索引擎收录，将同一文件的 allowSearchIndex 改为 true。默认沿用旧站的 noindex、nofollow。
@@ -19,6 +23,8 @@
 4. 如果另开域名，请同时保留 App 现用的更新清单地址。旧应用是否能获取更新取决于它访问的原网址。
 
 ### 下载与二维码
+
+下面是随仓库保留的 2.2.0 基线文件。日常下载请使用[官网](https://syichen810-create.github.io/Nuda-site/)。
 
 | 版本 | 大小 | 使用建议 |
 | --- | --- | --- |
@@ -51,7 +57,7 @@
 | `npm run build` | 生成、验证并复制到 dist，保留开发目录里的原文件 |
 | `npm run preview` | 在本机预览已构建的 dist |
 
-修改 [src](./src/) 中的模板、[页面样式](./assets/nuda.css) 和 [界面交互](./assets/main.js)。直接编辑根目录的 HTML 会被下一次构建覆盖。发布新版时同步修改版本清单、安装包、[更新日志源](./src/history.json) 以及相关功能说明，更新文件名时将上次构建的 dist 留作备份，重新生成即可。
+修改 [src](./src/) 中的模板、[页面样式](./assets/nuda.css) 和 [界面交互](./assets/main.js)。直接编辑根目录的 HTML 会被下一次构建覆盖。日常发版由同步流程更新版本清单、下载文件和[更新日志源](./src/history.json)。新增功能的页面文案请按需另行调整。
 
 主视觉取材于提供的图标和校园场景，课表、考试、二课等 8 张截图存放在 [screenshots](./screenshots/)。课程、空教室、教学通知与考试卡片为官网交互示例。App 内的实际安排以使用者录入和学校通知为准。网页只提供个人作品的下载及说明。
 

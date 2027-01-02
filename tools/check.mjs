@@ -33,7 +33,7 @@ for(const [key,name] of Object.entries(packages)){
   assert.equal(content.length,entry.apkBytes,name)
   assert.equal((content.length/1048576).toFixed(2)+' MB',entry.apkSize,key+' size')
   assert.equal(content.readUInt32LE(0),0x04034b50,'无效 APK '+name)
-  assert(entry.backupDownloadUrl.includes('/v'+version+'/'))
+  assert(entry.backupDownloadUrl.includes('/'+(release.releaseTag || 'v'+version)+'/'))
   assert.equal(new URL(entry.backupDownloadUrl).hostname,'github.com')
   assert.equal(new URL(entry.downloadUrl).hostname,'www.pgyer.com')
   const anchors=(home.match(/<a\b[^>]*>/gi)||[]).filter(a=>a.includes('data-apk="'+key+'"'))

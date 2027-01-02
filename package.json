@@ -5,10 +5,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "render": "node tools/render.mjs",
+    "render": "node tools/restore.mjs && node tools/render.mjs",
     "test": "node --check assets/main.js && node tools/check.mjs",
-    "dev": "node tools/render.mjs && node tools/serve.mjs",
-    "build": "node tools/render.mjs && node tools/check.mjs && node tools/package.mjs",
+    "dev": "npm run render && node tools/serve.mjs",
+    "build": "npm run render && node tools/check.mjs && node tools/package.mjs",
     "preview": "node tools/serve.mjs --dist"
   },
   "engines": { "node": ">=20" }

@@ -16,7 +16,10 @@ const icons = json('src/lucide.json')
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const inline = o => JSON.stringify(o).replaceAll('<', '\\u003c')
 const version = v.versionName
-const release = 'https://github.com/syichen810-create/Nuda-site/releases/tag/v' + version
+assert(/^\d+(?:\.\d+){1,3}$/.test(version))
+const releaseTag = v.releaseTag || 'v'+version
+assert(/^v\d+(?:\.\d+){1,3}(?:-build\.\d+)?$/.test(releaseTag))
+const release = 'https://github.com/syichen810-create/Nuda-site/releases/tag/' + releaseTag
 
 const icon = name => {
   assert(icons[name], '缺少图标 ' + name)
