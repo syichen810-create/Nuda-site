@@ -7,7 +7,7 @@ export PATH="$sdk/cmdline-tools/latest/bin:$sdk/emulator:$sdk/platform-tools:$PA
 sudo chown "$(id -u)" /dev/kvm
 export BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
 echo "BUILD_TOOLS=$BUILD_TOOLS" >> "$GITHUB_ENV"
-sdkmanager --install "emulator" "build-tools;36.0.0" "$image" > "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
+timeout 360 sdkmanager --install "emulator" "build-tools;36.0.0" "$image" > "$RUNNER_TEMP/sdk.log" 2>&1 || { tail -n 15 "$RUNNER_TEMP/sdk.log"; exit 1; }
 export ANDROID_USER_HOME="$HOME/.android"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
 mkdir -p "$ANDROID_AVD_HOME"
@@ -26,6 +26,10 @@ for i in {1..80}; do
 done
 adb shell getprop sys.boot_completed | grep -q 1
 trap - ERR
+# Android may report boot completion before the default network is up.
+adb shell svc wifi enable
+adb shell svc data enable
+sleep 8
 tmp="$RUNNER_TEMP/nuda-client"
 mkdir -p "$tmp"
 javac --release 8 -d "$tmp" tools/FetchApk.java

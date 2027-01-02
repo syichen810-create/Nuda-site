@@ -152,7 +152,8 @@ def inspect(path, row):
     path=os.path.relpath(path)
     signer=sp.check_output(['java','-jar',str(TOOLS/'lib/apksigner.jar'),'verify','--print-certs',path],
                            text=True, encoding='utf-8',errors='replace')
-    certs=re.findall(r'^Signer #\d+ certificate SHA-256 digest: (\w+)',signer,re.M)
+    certs=re.findall(r'^Signer #\d+[^\n]*? certificate SHA-256 digest:\s*([0-9a-fA-F]{64})',signer,re.M)
+    certs=[s.lower() for s in certs]
     require(bool(certs), 'apksigner 未返回预期格式的证书指纹')
     require(certs==[CERT], 'Nuda 签名不符，未发布')
     info=sp.check_output([str(TOOLS/'aapt'),'dump','badging',path],encoding='utf-8',errors='replace')
@@ -235,9 +236,9 @@ def main():
     dry=os.getenv('CHECK_ONLY')=='true'
     if sys.argv[1]=='plan':
         pair=plan(current,dry)
-        if not pair and not dry and current.get('releaseTag'):
+        if not pair and not dry:
             # Retry deployment if the previous release was committed but Pages was interrupted.
-            with urllib.request.urlopen(SITE+'version.json?release='+current['releaseTag'],timeout=20) as resp:
+            with urllib.request.urlopen(SITE+'version.json?release='+str(current['versionCode']),timeout=20) as resp:
                 live=json.load(resp)
             if int(live['versionCode']) < int(current['versionCode']):
                 report('GitHub Pages 还未发布仓库里的版本，重新部署。')

@@ -18,7 +18,17 @@ public final class FetchApk {
                 conn.setConnectTimeout(20000);
                 conn.setReadTimeout(60000);
                 conn.setRequestProperty("Accept-Encoding", "identity");
-                int code = conn.getResponseCode();
+                int code = 0;
+                for (int attempt = 0; attempt < 7; attempt++) {
+                    try {
+                        InetAddress.getByName(url.getHost());
+                        break;
+                    } catch (UnknownHostException e) {
+                        if (attempt == 6) throw e;
+                        Thread.sleep(7000);
+                    }
+                }
+                code = conn.getResponseCode();
                 if (code >= 300 && code < 400) {
                     URL dest = new URL(url, conn.getHeaderField("Location"));
                     if (dest.toString().contains("_api_key")) throw new IOException();
